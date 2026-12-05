@@ -1,0 +1,50 @@
+{
+  "title": "Code, Operational Codebook, and Aggregated Reproducibility Package for: Track- and Stage-Specific Stressors in China's Standardized Residency Training",
+  "upload_type": "software",
+  "access_right": "open",
+  "license": "MIT",
+  "description": "Operational codebook, deterministic prompt templates, GBNF JSON schemas, SHA256-verified GGUF model manifest, aggregated statistical tables, and documented Python and R analysis scripts accompanying the convergent mixed methods study of Standardized Residency Training (Guipei) discourse in China.",
+  "creators": [
+    {
+      "name": "Liu, Yuxiang",
+      "affiliation": "Chengdu University of Traditional Chinese Medicine; Department of Critical Care Medicine, Hospital of Chengdu University of Traditional Chinese Medicine"
+    },
+    {
+      "name": "Wang, Yuanhang",
+      "affiliation": "Chengdu University of Traditional Chinese Medicine; Department of Critical Care Medicine, Hospital of Chengdu University of Traditional Chinese Medicine"
+    },
+    {
+      "name": "Li, Zhonghuan",
+      "affiliation": "Chengdu University of Traditional Chinese Medicine"
+    },
+    {
+      "name": "Heng, Yi",
+      "affiliation": "Chengdu University of Traditional Chinese Medicine"
+    },
+    {
+      "name": "Zhang, Kaichen",
+      "affiliation": "Department of Critical Care Medicine, Hospital of Chengdu University of Traditional Chinese Medicine"
+    },
+    {
+      "name": "Duan, Min",
+      "affiliation": "Department of Critical Care Medicine, Hospital of Chengdu University of Traditional Chinese Medicine"
+    },
+    {
+      "name": "Li, Mao",
+      "affiliation": "Department of Critical Care Medicine, Hospital of Chengdu University of Traditional Chinese Medicine"
+    },
+    {
+      "name": "Gao, Peiyang",
+      "affiliation": "Department of Critical Care Medicine, Hospital of Chengdu University of Traditional Chinese Medicine"
+    }
+  ],
+  "keywords": [
+    "standardized residency training",
+    "graduate medical education",
+    "institutional logics",
+    "discourse salience",
+    "mixed methods",
+    "open-weights large language models",
+    "TRIPOD-LLM"
+  ]
+}

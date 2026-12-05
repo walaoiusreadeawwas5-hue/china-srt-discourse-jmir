@@ -1,0 +1,90 @@
+{
+  "n_inc_with_explicit_specialty": 2822,
+  "pct_inc_with_explicit_specialty": 0.064,
+  "raw_specialty_counts": {
+    "PEDIATRICS": 139,
+    "GENERAL_PRACTICE": 145,
+    "INTERNAL_MED": 340,
+    "MULTI_ROTATION": 81,
+    "SURGERY": 511,
+    "TCM_REHAB_ONC": 525,
+    "EM_ICU": 218,
+    "OPHTH_ENT_DERM_STOM": 284,
+    "ANESTHESIOLOGY": 226,
+    "DIAGNOSTIC_IMAGING_PATH_LAB": 233,
+    "PSYCHIATRY": 33,
+    "OBGYN": 87
+  },
+  "cluster_table": [
+    {
+      "specialty_cluster": "Surgical_&_Procedural",
+      "n_inc_explicit_dept": 598,
+      "n_explicit_trainee_track": 166,
+      "T01_low_pay_pct": 0.0786,
+      "T02_dual_burden_pct": 0.0619,
+      "T04_ward_scutwork_pct": 0.1957,
+      "T06_nightshift_overload_pct": 0.2826,
+      "T08_solocall_safety_pct": 0.0468,
+      "T11_distress_liminality_pct": 0.0686,
+      "T13_job_barrier_pct": 0.1304,
+      "T02_ZHUANSHUO_vs_NonZS_aOR": 1.145,
+      "T02_ci95": "0.336-3.906"
+    },
+    {
+      "specialty_cluster": "Internal_&_Pediatrics",
+      "n_inc_explicit_dept": 479,
+      "n_explicit_trainee_track": 100,
+      "T01_low_pay_pct": 0.1336,
+      "T02_dual_burden_pct": 0.0626,
+      "T04_ward_scutwork_pct": 0.1775,
+      "T06_nightshift_overload_pct": 0.2296,
+      "T08_solocall_safety_pct": 0.048,
+      "T11_distress_liminality_pct": 0.0793,
+      "T13_job_barrier_pct": 0.0939,
+      "T02_ZHUANSHUO_vs_NonZS_aOR": 1.801,
+      "T02_ci95": "0.309-10.482"
+    },
+    {
+      "specialty_cluster": "Acute_Critical_&_Anesthesia",
+      "n_inc_explicit_dept": 444,
+      "n_explicit_trainee_track": 74,
+      "T01_low_pay_pct": 0.0878,
+      "T02_dual_burden_pct": 0.0203,
+      "T04_ward_scutwork_pct": 0.1532,
+      "T06_nightshift_overload_pct": 0.3333,
+      "T08_solocall_safety_pct": 0.0833,
+      "T11_distress_liminality_pct": 0.0946,
+      "T13_job_barrier_pct": 0.0923,
+      "T02_ZHUANSHUO_vs_NonZS_aOR": 4.694,
+      "T02_ci95": "0.233-94.373"
+    },
+    {
+      "specialty_cluster": "GeneralPractice_&_Diagnostic",
+      "n_inc_explicit_dept": 378,
+      "n_explicit_trainee_track": 120,
+      "T01_low_pay_pct": 0.0714,
+      "T02_dual_burden_pct": 0.0529,
+      "T04_ward_scutwork_pct": 0.0952,
+      "T06_nightshift_overload_pct": 0.1085,
+      "T08_solocall_safety_pct": 0.0159,
+      "T11_distress_liminality_pct": 0.0529,
+      "T13_job_barrier_pct": 0.2169,
+      "T02_ZHUANSHUO_vs_NonZS_aOR": 4.679,
+      "T02_ci95": "1.076-20.338"
+    },
+    {
+      "specialty_cluster": "Other_Clinical_Specialties",
+      "n_inc_explicit_dept": 923,
+      "n_explicit_trainee_track": 311,
+      "T01_low_pay_pct": 0.1452,
+      "T02_dual_burden_pct": 0.0574,
+      "T04_ward_scutwork_pct": 0.1441,
+      "T06_nightshift_overload_pct": 0.1127,
+      "T08_solocall_safety_pct": 0.0152,
+      "T11_distress_liminality_pct": 0.0932,
+      "T13_job_barrier_pct": 0.1939,
+      "T02_ZHUANSHUO_vs_NonZS_aOR": 2.68,
+      "T02_ci95": "1.008-7.125"
+    }
+  ]
+}

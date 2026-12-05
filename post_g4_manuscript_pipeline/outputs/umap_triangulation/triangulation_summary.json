@@ -1,0 +1,88 @@
+{
+  "n_total_embeddings_loaded": 66727,
+  "n_included_analyzed": 44093,
+  "embedding_model_E1": "Qwen/Qwen3-Embedding-8B-Q8_0 (4,096-d)",
+  "embedding_dim": 4096,
+  "pca_50_explained_variance_ratio": 0.5505,
+  "projection_method": "UMAP",
+  "hungarian_diagonalized": true,
+  "hungarian_mean_diagonal_cosine_pca50": 0.5332,
+  "hungarian_max_diagonal_cosine_pca50": 0.9404,
+  "hungarian_mean_diagonal_cosine_native4096": 0.9169,
+  "native_4096d_coherence": {
+    "intra_theme_cosine": 0.7559,
+    "inter_other_theme_cosine": 0.7085,
+    "coherence_difference": 0.0474,
+    "coherence_difference_95ci": [
+      0.047,
+      0.0487
+    ],
+    "coherence_ratio": 1.067,
+    "coherence_ratio_95ci": [
+      1.0664,
+      1.0688
+    ],
+    "permutation_n": 10000,
+    "permutation_z_score": 2220.43,
+    "permutation_p_value": 9.999000099990002e-05
+  },
+  "nmi_clusters_vs_18_themes": 0.1706,
+  "ari_clusters_vs_18_themes": 0.1037,
+  "nmi_clusters_vs_4_domains": 0.0962,
+  "outer_semantic_islands": [
+    {
+      "island_id": "ISL_1",
+      "n_units": 1245,
+      "center_dim1": -4.146,
+      "center_dim2": 13.202,
+      "dominant_themes": "T01(482);T17(170)",
+      "s0_top_phrases": "我想了解一下视频最后1/4那个博士说的情况属实吗。如果属(3) | 回复 @[匿名用户]：你要老师干什么？ 老师得把你捧在手(2) | 别说了，学医很好，越老越吃香，受人尊敬，收入越来越可观。(2)",
+      "s0_top_threads": "骂的最爽的一集 医学博士吐槽国内规培制度 给钱少，压迫剥削 就是个精致的(1223) | 强烈建议每一个规培同学在被骂后都要说一句：你凭什么骂我？！(1)"
+    },
+    {
+      "island_id": "ISL_2",
+      "n_units": 1086,
+      "center_dim1": 15.403,
+      "center_dim2": -9.109,
+      "dominant_themes": "T01(365);T17(247)",
+      "s0_top_phrases": "回复 @[匿名用户]：我跟你说，医院永远不可能缺这点工资(3) | 和行业无关，规范培训生、管理培训生、演戏培训生、舞蹈练习(3) | 那是人家欧美过了成年，家里不给钱钱的，血费生活费只能贷款(2)",
+      "s0_top_threads": "【果子lite】规培为什么会变成制度之恶？(1066)"
+    },
+    {
+      "island_id": "ISL_3",
+      "n_units": 896,
+      "center_dim1": 12.83,
+      "center_dim2": 7.531,
+      "dominant_themes": "T02(544);T14(142)",
+      "s0_top_phrases": "临床医学专硕如何平衡临床和科研?(6) | 如何看待越来越多的医学生/医生沉迷实验室科研，不肯上临床?(3) | 医生如何平衡临床与科研？(3)",
+      "s0_top_threads": "临床专硕没有资源如何持续量产SCI(140) | 医学专硕研究生的第一篇SCI文章投稿全过程(80)"
+    },
+    {
+      "island_id": "ISL_4",
+      "n_units": 853,
+      "center_dim1": 6.316,
+      "center_dim2": 17.35,
+      "dominant_themes": "T11(349);T01(151)",
+      "s0_top_phrases": "",
+      "s0_top_threads": ""
+    },
+    {
+      "island_id": "ISL_5",
+      "n_units": 840,
+      "center_dim1": -0.19,
+      "center_dim2": -9.709,
+      "dominant_themes": "T11(221);T01(133)",
+      "s0_top_phrases": "",
+      "s0_top_threads": ""
+    },
+    {
+      "island_id": "ISL_6",
+      "n_units": 813,
+      "center_dim1": 3.979,
+      "center_dim2": 12.413,
+      "dominant_themes": "T01(428);T17(155)",
+      "s0_top_phrases": "你以为没有吗？学徒制，听过没有？进公司哪个不是被师傅带着(2) | 不得不佩服刘进教授的智慧： 医疗劳动力短缺怎么办?引进欧(2) | 规培争议背后，刘进教授的初心值得被看见(1)",
+      "s0_top_threads": "偏口鱼博士 ：规培这种制度明显就是历史必然性！刘进老师还因此挨骂！医学生(432) | 偏口鱼博士硕士三年规培赚了80万，心理委员快来别的医学生心里不得劲了(193)"
+    }
+  ]
+}

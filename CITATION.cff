@@ -1,0 +1,42 @@
+cff-version: 1.2.0
+message: "If you use this codebase, operational codebook, or aggregated benchmark tables, please cite our study."
+title: "Track- and Stage-Specific Stressors in China's Standardized Residency Training: Convergent Mixed Methods Study of Multi-Platform Social Media Discourse"
+type: software
+license: MIT
+repository-code: "https://github.com/OWNER/china-srt-discourse-jmir"
+keywords:
+  - standardized residency training
+  - graduate medical education
+  - institutional logics
+  - discourse salience
+  - occupational distress
+  - social media
+  - mixed methods
+  - open-weights large language models
+  - China
+authors:
+  - family-names: "Liu"
+    given-names: "Yuxiang"
+    affiliation: "Chengdu University of Traditional Chinese Medicine; Hospital of Chengdu University of Traditional Chinese Medicine"
+  - family-names: "Wang"
+    given-names: "Yuanhang"
+    affiliation: "Chengdu University of Traditional Chinese Medicine; Hospital of Chengdu University of Traditional Chinese Medicine"
+  - family-names: "Li"
+    given-names: "Zhonghuan"
+    affiliation: "Chengdu University of Traditional Chinese Medicine"
+  - family-names: "Heng"
+    given-names: "Yi"
+    affiliation: "Chengdu University of Traditional Chinese Medicine"
+  - family-names: "Zhang"
+    given-names: "Kaichen"
+    affiliation: "Hospital of Chengdu University of Traditional Chinese Medicine"
+  - family-names: "Duan"
+    given-names: "Min"
+    affiliation: "Hospital of Chengdu University of Traditional Chinese Medicine"
+  - family-names: "Li"
+    given-names: "Mao"
+    affiliation: "Hospital of Chengdu University of Traditional Chinese Medicine"
+  - family-names: "Gao"
+    given-names: "Peiyang"
+    email: "gaopy930@126.com"
+    affiliation: "Hospital of Chengdu University of Traditional Chinese Medicine"

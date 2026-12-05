@@ -1,0 +1,157 @@
+{
+  "n_core_target": 14278,
+  "n_paired_evaluated": 14278,
+  "n_both_INC": 9523,
+  "dimension_agreement": {
+    "Q1_gate_5class": {
+      "n": 14278,
+      "po": 0.8897,
+      "cohen_kappa": 0.7438,
+      "gwet_ac1": 0.8764
+    },
+    "Q2": {
+      "n": 9523,
+      "po": 0.8289,
+      "cohen_kappa": 0.6407,
+      "gwet_ac1": 0.8165
+    },
+    "Q3": {
+      "n": 9523,
+      "po": 0.6921,
+      "cohen_kappa": 0.5696,
+      "gwet_ac1": 0.6412
+    },
+    "Q4": {
+      "n": 9523,
+      "po": 0.7576,
+      "cohen_kappa": 0.6304,
+      "gwet_ac1": 0.7215
+    },
+    "Q5": {
+      "n": 9523,
+      "po": 0.746,
+      "cohen_kappa": 0.6317,
+      "gwet_ac1": 0.6932
+    },
+    "Q6": {
+      "n": 8638,
+      "po": 0.5972,
+      "cohen_kappa": 0.52,
+      "gwet_ac1": 0.5432
+    },
+    "Q6_collapsed_4class": {
+      "n": 8638,
+      "po": 0.6587,
+      "cohen_kappa": 0.5402,
+      "gwet_ac1": 0.5482
+    }
+  },
+  "themes_mean_jaccard": 0.6789,
+  "themes_any_overlap_rate": 0.884,
+  "per_theme_agreement": {
+    "T01": {
+      "po": 0.9471,
+      "cohen_kappa": 0.8544,
+      "gwet_ac1": 0.9169
+    },
+    "T02": {
+      "po": 0.9767,
+      "cohen_kappa": 0.7651,
+      "gwet_ac1": 0.9741
+    },
+    "T03": {
+      "po": 0.9656,
+      "cohen_kappa": 0.7133,
+      "gwet_ac1": 0.9609
+    },
+    "T04": {
+      "po": 0.9062,
+      "cohen_kappa": 0.6245,
+      "gwet_ac1": 0.8753
+    },
+    "T05": {
+      "po": 0.9897,
+      "cohen_kappa": 0.4853,
+      "gwet_ac1": 0.9895
+    },
+    "T06": {
+      "po": 0.9513,
+      "cohen_kappa": 0.7615,
+      "gwet_ac1": 0.9388
+    },
+    "T07": {
+      "po": 0.9653,
+      "cohen_kappa": 0.4725,
+      "gwet_ac1": 0.9629
+    },
+    "T08": {
+      "po": 0.9739,
+      "cohen_kappa": 0.6775,
+      "gwet_ac1": 0.9715
+    },
+    "T09": {
+      "po": 0.9453,
+      "cohen_kappa": 0.7244,
+      "gwet_ac1": 0.9318
+    },
+    "T10": {
+      "po": 0.9863,
+      "cohen_kappa": 0.6339,
+      "gwet_ac1": 0.9858
+    },
+    "T11": {
+      "po": 0.9309,
+      "cohen_kappa": 0.6104,
+      "gwet_ac1": 0.9161
+    },
+    "T12": {
+      "po": 0.96,
+      "cohen_kappa": 0.6294,
+      "gwet_ac1": 0.9552
+    },
+    "T13": {
+      "po": 0.9167,
+      "cohen_kappa": 0.6854,
+      "gwet_ac1": 0.8869
+    },
+    "T14": {
+      "po": 0.914,
+      "cohen_kappa": 0.714,
+      "gwet_ac1": 0.877
+    },
+    "T15": {
+      "po": 0.9713,
+      "cohen_kappa": 0.6013,
+      "gwet_ac1": 0.9691
+    },
+    "T16": {
+      "po": 0.9767,
+      "cohen_kappa": 0.7689,
+      "gwet_ac1": 0.9741
+    },
+    "T17": {
+      "po": 0.9077,
+      "cohen_kappa": 0.6344,
+      "gwet_ac1": 0.8768
+    },
+    "T18": {
+      "po": 0.985,
+      "cohen_kappa": 0.6248,
+      "gwet_ac1": 0.9844
+    },
+    "T99": {
+      "po": 0.9824,
+      "cohen_kappa": 0.4537,
+      "gwet_ac1": 0.9818
+    }
+  },
+  "n_flagged_for_cloud_tiebreaker": 2498,
+  "n_tiebreaker_resolved": 2498,
+  "reconciled_file": "outputs/cross_family_audit/core_14278_reconciled.jsonl",
+  "conflict_breakdown": {
+    "gate_inc_vs_noninc": 1353,
+    "zero_theme_overlap": 1105,
+    "opposite_polarity": 53
+  },
+  "tiebreaker_file": "outputs/cross_family_audit/discordant_tiebreaker_2498.jsonl"
+}

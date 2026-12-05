@@ -1,0 +1,40 @@
+# Python & R caches
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+.venv/
+venv/
+.Rhistory
+.RData
+.Rproj.user/
+
+# OS & SMB metadata
+.DS_Store
+._*
+.smbdelete*
+Thumbs.db
+
+# Strict Three-Tier Privacy & Crisis Safety Boundary (NEVER commit raw text, keys, or weights)
+private_keys_not_redistributed/
+*vault*/
+raw_data_not_redistributed/
+human_benchmark_workspace/
+*.key
+*.pem
+.env
+*.db
+*.sqlite
+*.sqlite-wal
+*.sqlite-shm
+*.gguf
+*.tar.gz
+*.zip
+*.xlsx
+clean_*.csv
+clean_*.jsonl
+*gold480*.json
+*test320*.json
+*S2_raw*
+umap_coords_included.csv
+umap_outer_islands_annotations.csv

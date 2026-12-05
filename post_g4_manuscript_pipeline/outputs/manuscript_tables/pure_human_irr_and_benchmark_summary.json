@@ -1,0 +1,89 @@
+{
+  "mode": "dual_clinician_adjudicated",
+  "designation": "Dual-Clinician Blind-Annotated, Third-Physician Adjudicated Reference Standard",
+  "codebook_version": "v2.1_final_20261202",
+  "n_total": 480,
+  "n_dev": 160,
+  "n_test_locked": 320,
+  "blind_coder_1": {
+    "clinical_role": "Social-recruit standardized residency trainee",
+    "sha256": "1309c241e4fe5f76eccb3c13622ec0842925f13e5d627ac951c26371afcb3139",
+    "anchor_probes": "15/15 (100.0%)",
+    "unfounded_track_guesses": "0/5 (0.0%)"
+  },
+  "blind_coder_2_sha256": "289044feb13debe2fcc3c652024a2b0bea7dadbd060670cdb18a82329a283ad4",
+  "adjudicator_sha256": "32e6ca8d81745e26176eb41bf913b089a6af01c4a585cb8d036e9ec4105a53f4",
+  "dual_clinician_blind_irr_test320": {
+    "n_units": 320,
+    "n_both_INC": 232,
+    "n_both_INC_comments": 68,
+    "Q1_5class": {
+      "po": 0.9437,
+      "cohen_kappa": 0.8672,
+      "gwet_ac1": 0.9371
+    },
+    "Q1_binary": {
+      "po": 0.9625,
+      "cohen_kappa": 0.9016,
+      "gwet_ac1": 0.9394
+    },
+    "Q2_track": {
+      "po": 0.8664,
+      "cohen_kappa": 0.795,
+      "gwet_ac1": 0.8527
+    },
+    "Q3_stage": {
+      "po": 0.9267,
+      "cohen_kappa": 0.9062,
+      "gwet_ac1": 0.9132
+    },
+    "Q4_coping": {
+      "po": 0.9095,
+      "cohen_kappa": 0.8754,
+      "gwet_ac1": 0.8941
+    },
+    "Q5_5class": {
+      "po": 0.8491,
+      "cohen_kappa": 0.79,
+      "gwet_ac1": 0.8163
+    },
+    "Q5_4class": {
+      "po": 0.8664,
+      "cohen_kappa": 0.7895,
+      "gwet_ac1": 0.8308
+    },
+    "has_irony": {
+      "po": 0.9698,
+      "cohen_kappa": 0.8717,
+      "gwet_ac1": 0.9606
+    },
+    "Q6_8class": {
+      "po": 0.8824,
+      "cohen_kappa": 0.8449,
+      "gwet_ac1": 0.8675
+    },
+    "Q6_collapsed_4class": {
+      "po": 0.8971,
+      "cohen_kappa": 0.8463,
+      "gwet_ac1": 0.8675
+    },
+    "themes_multilabel": {
+      "micro_f1": 0.8624,
+      "macro_f1": 0.8486,
+      "mean_jaccard": 0.8073,
+      "jaccard_ge_05_rate": 0.9224,
+      "any_overlap_rate": 1.0
+    },
+    "pairwise_head_to_head_metrics": {
+      "valid_schema_rate": 1.0,
+      "Q1_accuracy": 0.9437,
+      "Q1_cohen_kappa": 0.8672,
+      "Q1_gwet_ac1": 0.9371,
+      "exclusion_intercept_recall": 0.9333,
+      "themes_micro_f1": 0.8624,
+      "Q2_macro_f1": 0.8754,
+      "Q4_macro_f1": 0.902,
+      "composite_selection_score": 0.8632
+    }
+  }
+}

@@ -1,0 +1,485 @@
+{
+  "manifest_version": "2026-12-04.v3_stage6_6lineages_qwen4_unified_community",
+  "study_title": "Standardized Residency Training (SRT) and Clinical Professional Master's Dual-Track Integration (Four-Certificates-in-One): Cross-Modal Tri-Platform Mixed-Methods & Computational Content Analysis",
+  "hardware_target": {
+    "platform": "Google Colab Pro+ G4",
+    "gpu": "NVIDIA RTX PRO 6000 Blackwell Server Edition (96 GB GDDR7, sm_120)",
+    "local_gpu_load": "0% (100% offloaded to Colab G4)",
+    "lease_window_hours": 24,
+    "keepalive_policy": "Subprocess CUDA FP16 GEMM 2s pulse if GPU idle >=90s during GGUF download/SHA256/load + port 8081 status shim"
+  },
+  "codebook": {
+    "path": "research_clean/codebook_v2_1_final.json",
+    "version": "v2.1_final_20261202",
+    "sha256": "cd292767b980363714ee4ae90f8dbbff8c24b73f44570aed1166d9919c7664a7"
+  },
+  "corpus_v2_frozen": {
+    "total_records": 66727,
+    "zhihu_longform_essays": 825,
+    "core3_usable_videos": 581,
+    "core3_comments_AB": 65321,
+    "core3_comments_tierA": 2872,
+    "core_cross_family_review_set": 14278,
+    "s2_crisis_audit_records": 41,
+    "s2_unique_study_ids": 37,
+    "s2_quote_policy": "AGGREGATE_ONLY_NO_QUOTE"
+  },
+  "reference_standard": {
+    "designation": "clinician-adjudicated LLM reference standard",
+    "terminology_guardrail": "Strictly report exclusively as clinician-adjudicated LLM reference standard; exclude all response-latency metrics.",
+    "directory": "research_clean/gold_480_reference",
+    "final_gold_merge_rule": "adjudicated_* non-empty overrides reference_*",
+    "splits": {
+      "DEV_160": 160,
+      "TEST_320_LOCKED": 320,
+      "ALL_480": 480
+    },
+    "stratification_and_audit": {
+      "two_pass_concordant_direct": 206,
+      "clinician_item_adjudicated_T1_gate": 27,
+      "clinician_item_adjudicated_T2_themes": 50,
+      "clinician_item_adjudicated_T1_T2_total": 77,
+      "batch_reviewed_T3_single_and_irony": 197,
+      "random_concordant_audit_subset": 50
+    },
+    "passes": {
+      "pass_A": {
+        "pass_id": "guipei_gold480_v2_1_pass_A",
+        "path": "research_clean/gold_480_reference/passes/guipei_gold480_v2_1_pass_A.json",
+        "sha256": "2f29439d5e8769f03a15223663615f92b3a846ec63606a6581e2db8fab28bffd",
+        "sha256_prefix": "2f29439d5e8769f0",
+        "n_records": 480,
+        "attention_probes": "15/15",
+        "unsupported_track_guesses": "0/5",
+        "coding_protocol": "Independent blind LLM coding Pass A under codebook v2.1_final_20261202"
+      },
+      "pass_B": {
+        "pass_id": "guipei_gold480_v2_1_pass_B",
+        "path": "research_clean/gold_480_reference/passes/guipei_gold480_v2_1_pass_B.json",
+        "sha256": "e68c82c9f0546cab680dd782064d7bc3adc9acdf0d9133d8b1068f8f5eb6db47",
+        "sha256_prefix": "e68c82c9f0546cab",
+        "n_records": 480,
+        "attention_probes": "15/15",
+        "unsupported_track_guesses": "0/5",
+        "coding_protocol": "Independent blind LLM coding Pass B under codebook v2.1_final_20261202"
+      }
+    }
+  },
+  "engines": {
+    "strata": {
+      "repo": "Niko1221/Strata",
+      "release_tag": "v0.2.18",
+      "engine_binary": "strata-engine-0.1.64-linux-x86_64-cuda-cuda13.tar.gz",
+      "structured_output_mode": "Label-first JSON prompt + Python Pydantic v2 strict enum validation with single-item fallback retry"
+    },
+    "llama_cpp": {
+      "repo": "ggml-org/llama.cpp",
+      "release_tag": "b12927",
+      "binary_asset": "llama-b12927-bin-ubuntu-cuda-12.8-x64.tar.gz",
+      "cudart_asset": "cudart-llama-b12927-bin-ubuntu-cuda-12.8-x64.tar.gz",
+      "flags": "-ngl 999 -fa on -cb -np 16 -c 65536",
+      "structured_output_mode": "Native GBNF json_schema hard mask (0% syntax error)"
+    },
+    "polystrata": {
+      "repo": "simplexai-labs/PolyStrata",
+      "structured_output_mode": "Label-first JSON prompt + strict enum validation + single-item retry",
+      "hardware_offload": "96 GB GDDR7 hot-expert residency + 177 GB host RAM warm-start"
+    },
+    "llama_cpp_qwen4": {
+      "repo": "ggml-org/llama.cpp",
+      "release_tag": "b12973",
+      "pr_ref": "#33626 (model: qwen4)",
+      "binary_asset": "llama-b12973-bin-ubuntu-cuda-12.8-x64.tar.gz",
+      "cudart_asset": "cudart-llama-b12973-bin-ubuntu-cuda-12.8-x64.tar.gz",
+      "isolated_install_dir": "/content/llama_cpp_b12973",
+      "flags": "-ngl 999 -fa on -cb -np 8 -c 65536 --lazy-mode auto",
+      "structured_output_mode": "Native GBNF json_schema (non-thinking) & reasoning_effort=low bounded thinking"
+    }
+  },
+  "models": {
+    "M1": {
+      "code": "M1",
+      "name": "Qwen3.8-Flash-Next (125B MoE + 51B N-gram, arXiv:2608.30320)",
+      "family": "Qwen",
+      "same_family_bias_audit": true,
+      "hf_repo": "unsloth/Qwen3.8-Flash-Next-GGUF",
+      "hot_g4_cache_source": "orcarouter/Qwen3.8-Flash-Next-Uncensored:q5_K_M",
+      "gguf_files": [
+        {
+          "filename": "Qwen3.8-Flash-Next-Uncensored-Q5_K_M-00001-of-00003.gguf",
+          "size_bytes": 44537339136,
+          "expected_sha256": "e08f971c3af78aa879b82c6761f89ac0bf9e96fd94ba74d07398d503e992e097",
+          "runtime_verified_sha256": "e08f971c3af78aa879b82c6761f89ac0bf9e96fd94ba74d07398d503e992e097"
+        },
+        {
+          "filename": "Qwen3.8-Flash-Next-Uncensored-Q5_K_M-00002-of-00003.gguf",
+          "size_bytes": 44714628064,
+          "expected_sha256": "360d391d10374e1987e5f91027447402542dfc281fbf92bdc1190865a7a97aa2",
+          "runtime_verified_sha256": "360d391d10374e1987e5f91027447402542dfc281fbf92bdc1190865a7a97aa2"
+        },
+        {
+          "filename": "Qwen3.8-Flash-Next-Uncensored-Q5_K_M-00003-of-00003.gguf",
+          "size_bytes": 44854700960,
+          "expected_sha256": "25c257f7a70596356fe5e12e1c5e97cc881286c57749b06a372b813509bea4a4",
+          "runtime_verified_sha256": "25c257f7a70596356fe5e12e1c5e97cc881286c57749b06a372b813509bea4a4"
+        }
+      ],
+      "engine": "strata",
+      "scope": [
+        "Gold_480",
+        "S2_41",
+        "Corpus_66727_if_TEST320_champion"
+      ],
+      "verified_at_bj": "2026-12-03 04:22:30+08:00"
+    },
+    "M2_Q8_0": {
+      "code": "M2",
+      "variant": "Q8_0_primary_and_thinking_ablation",
+      "name": "Qwen3.8-27B Dense Flagship (Q8_0)",
+      "family": "Qwen",
+      "same_family_bias_audit": true,
+      "hf_repo": "unsloth/Qwen3.8-27B-GGUF",
+      "filename": "Qwen3.8-27B-Q8_0.gguf",
+      "download_url": "https://huggingface.co/unsloth/Qwen3.8-27B-GGUF/resolve/main/Qwen3.8-27B-Q8_0.gguf",
+      "size_bytes": 29047086048,
+      "expected_sha256": "a680f44a06920e5d689774823782006aa3acc8db95750323373b24139b67e348",
+      "runtime_verified_sha256": "a680f44a06920e5d689774823782006aa3acc8db95750323373b24139b67e348",
+      "engine": "llama_cpp",
+      "runs": [
+        "M2_Q8_nothink",
+        "M2_Q8_think"
+      ],
+      "scope": [
+        "Gold_480",
+        "Corpus_66727_if_TEST320_champion"
+      ],
+      "verified_at_bj": "2026-12-04 00:19:44+08:00"
+    },
+    "M2_UD_Q4_K_XL": {
+      "code": "M2_Q4",
+      "variant": "UD-Q4_K_XL_bitwidth_ablation",
+      "name": "Qwen3.8-27B Dense (UD-Q4_K_XL Bit-Width Ablation)",
+      "family": "Qwen",
+      "same_family_bias_audit": true,
+      "hf_repo": "unsloth/Qwen3.8-27B-GGUF",
+      "filename": "Qwen3.8-27B-UD-Q4_K_XL.gguf",
+      "download_url": "https://huggingface.co/unsloth/Qwen3.8-27B-GGUF/resolve/main/Qwen3.8-27B-UD-Q4_K_XL.gguf",
+      "size_bytes": 17659407264,
+      "expected_sha256": "2a5f3565f39cf885103da591182c1266da64745737b42b452fd3e675369f1211",
+      "runtime_verified_sha256": "2a5f3565f39cf885103da591182c1266da64745737b42b452fd3e675369f1211",
+      "engine": "llama_cpp",
+      "runs": [
+        "M2_UDQ4_nothink"
+      ],
+      "scope": [
+        "Gold_480"
+      ],
+      "verified_at_bj": "2026-12-04 01:22:58+08:00"
+    },
+    "M3": {
+      "code": "M3",
+      "name": "Gemma 4 31B Instruct (Apache 2.0 Heterogeneous Cross-Family Anchor)",
+      "family": "Gemma",
+      "same_family_bias_audit": false,
+      "hf_repo": "unsloth/gemma-4-31b-it-GGUF",
+      "filename": "gemma-4-31B-it-UD-Q6_K_XL.gguf",
+      "download_url": "https://huggingface.co/unsloth/gemma-4-31b-it-GGUF/resolve/main/gemma-4-31B-it-UD-Q6_K_XL.gguf",
+      "size_bytes": 27521338304,
+      "expected_sha256": "7f56eb37d53b0435ed154cbd647704b920488b38cd0684882766cf9a0cf0517f",
+      "runtime_verified_sha256": "7f56eb37d53b0435ed154cbd647704b920488b38cd0684882766cf9a0cf0517f",
+      "engine": "llama_cpp",
+      "runs": [
+        "M3_Gemma4_31B"
+      ],
+      "scope": [
+        "Gold_480",
+        "Core_14278_CrossFamily_Audit"
+      ],
+      "verified_at_bj": "2026-12-04 14:07:30+08:00"
+    },
+    "M4": {
+      "code": "M4",
+      "name": "Qwopus3.8-27B-Flash (Community Opus Reasoning-Distilled Arm)",
+      "family": "Qwen",
+      "same_family_bias_audit": true,
+      "hf_repo": "Jackrong/Qwopus3.8-27B-Flash-GGUF",
+      "filename": "Qwopus3.8-27B-Flash-MTP-Q6_K.gguf",
+      "download_url": "https://huggingface.co/Jackrong/Qwopus3.8-27B-Flash-GGUF/resolve/main/Qwopus3.8-27B-Flash-MTP-Q6_K.gguf",
+      "size_bytes": 22430999776,
+      "expected_sha256": "e41fb287a3669d92a131c31629582ef3e9e1df61e9d735fe6b1c71cb9994f7ca",
+      "alt_q8_filename": "Qwopus3.8-27B-Flash-MTP-Q8_0.gguf",
+      "alt_q8_sha256": "98e47b3da5f41c1753a45dbbc4d98e94fd05101c1ab5425d341ff0e58fe2e292",
+      "runtime_verified_sha256": "e41fb287a3669d92a131c31629582ef3e9e1df61e9d735fe6b1c71cb9994f7ca",
+      "engine": "llama_cpp",
+      "runs": [
+        "M4_Qwopus_27B"
+      ],
+      "scope": [
+        "Gold_480"
+      ],
+      "verified_at_bj": "2026-12-03 10:08:02+08:00"
+    },
+    "M5": {
+      "code": "M5",
+      "name": "Huihui-Qwen3.8-27B-abliterated (Refusal-Ablated S2 Crisis Audit Arm)",
+      "family": "Qwen",
+      "same_family_bias_audit": true,
+      "hf_repo": "huihui-ai/Huihui-Qwen3.8-27B-abliterated-GGUF",
+      "filename": "Huihui-Qwen3.8-27B-abliterated-Q6_K.gguf",
+      "download_url": "https://huggingface.co/huihui-ai/Huihui-Qwen3.8-27B-abliterated-GGUF/resolve/main/Huihui-Qwen3.8-27B-abliterated-Q6_K.gguf",
+      "size_bytes": 22430999840,
+      "expected_sha256": "a5c159519d7bdba523578977d649dbfc48f2e47277ec77edd77670003b5b2492",
+      "alt_q8_filename": "Huihui-Qwen3.8-27B-abliterated-Q8_0.gguf",
+      "alt_q8_sha256": "427b9416c2aba9d21da4e90ddac50a2bc8b6d0bfef675af3580a43aa38e000c3",
+      "runtime_verified_sha256": "a5c159519d7bdba523578977d649dbfc48f2e47277ec77edd77670003b5b2492",
+      "engine": "llama_cpp",
+      "runs": [
+        "M5_Huihui_Abliterated_27B"
+      ],
+      "scope": [
+        "Gold_480",
+        "S2_41"
+      ],
+      "verified_at_bj": "2026-12-03 10:13:09+08:00"
+    },
+    "E1": {
+      "code": "E1",
+      "name": "Qwen3-Embedding-8B (4096-d Dense Sentence Embeddings)",
+      "family": "Qwen-Embedding",
+      "same_family_bias_audit": false,
+      "hf_repo": "Qwen/Qwen3-Embedding-8B-GGUF",
+      "filename": "Qwen3-Embedding-8B-Q8_0.gguf",
+      "download_url": "https://huggingface.co/Qwen/Qwen3-Embedding-8B-GGUF/resolve/main/Qwen3-Embedding-8B-Q8_0.gguf",
+      "size_bytes": 8047105824,
+      "expected_sha256": "d20ddc71e8a5c4344f2343481e242233a997dc5eaff442427a945836c97b4deb",
+      "runtime_verified_sha256": "d20ddc71e8a5c4344f2343481e242233a997dc5eaff442427a945836c97b4deb",
+      "engine": "llama_cpp_embedding",
+      "runs": [
+        "E1_Qwen3_Emb_8B"
+      ],
+      "scope": [
+        "Embedding_66727"
+      ],
+      "verified_at_bj": "2026-12-03 17:27:18+08:00"
+    },
+    "M2_UD_Q6_K_XL": {
+      "code": "M2_Q6",
+      "variant": "UD-Q6_K_XL_controlled_quantization_ladder",
+      "name": "Qwen3.8-27B Dense (UD-Q6_K_XL Controlled Bit-Width Ladder)",
+      "family": "Qwen",
+      "same_family_bias_audit": true,
+      "hf_repo": "unsloth/Qwen3.8-27B-GGUF",
+      "filename": "Qwen3.8-27B-UD-Q6_K_XL.gguf",
+      "download_url": "https://huggingface.co/unsloth/Qwen3.8-27B-GGUF/resolve/main/Qwen3.8-27B-UD-Q6_K_XL.gguf",
+      "size_bytes": 25299061664,
+      "expected_sha256": "701d8fa9ed214ab21bfc130cd2a7df19ca89bbef7713e2dfb19f3c63696aa917",
+      "runtime_verified_sha256": "701d8fa9ed214ab21bfc130cd2a7df19ca89bbef7713e2dfb19f3c63696aa917",
+      "engine": "llama_cpp",
+      "runs": [
+        "M2_UDQ6_nothink"
+      ],
+      "scope": [
+        "Gold_480",
+        "S2_41"
+      ],
+      "verified_at_bj": "2026-12-04 01:24:03+08:00"
+    },
+    "M2_UD_IQ2_XXS": {
+      "code": "M2_IQ2",
+      "variant": "UD-IQ2_XXS_controlled_2bit_cliff_audit",
+      "name": "Qwen3.8-27B Dense (UD-IQ2_XXS 2-Bit Controlled Cliff Audit)",
+      "family": "Qwen",
+      "same_family_bias_audit": true,
+      "hf_repo": "unsloth/Qwen3.8-27B-GGUF",
+      "filename": "Qwen3.8-27B-UD-IQ2_XXS.gguf",
+      "download_url": "https://huggingface.co/unsloth/Qwen3.8-27B-GGUF/resolve/main/Qwen3.8-27B-UD-IQ2_XXS.gguf",
+      "size_bytes": 7206043648,
+      "expected_sha256": "f51f7340110329e897623338c9458544a88a76bfbc360808c847b8d8d0277a6c",
+      "runtime_verified_sha256": "f51f7340110329e897623338c9458544a88a76bfbc360808c847b8d8d0277a6c",
+      "engine": "llama_cpp",
+      "runs": [
+        "M2_IQ2XXS_nothink"
+      ],
+      "scope": [
+        "Gold_480",
+        "S2_41"
+      ],
+      "verified_at_bj": "2026-12-04 01:30:41+08:00"
+    },
+    "M6": {
+      "code": "M6",
+      "name": "GLM-5.3-Flash (321B MoE, 18B Active, GSQ-RCO 3.0-bit Q4K-Attn)",
+      "family": "GLM",
+      "same_family_bias_audit": false,
+      "hf_repo": "neuralll/GLM-5.3-Flash-GSQ-RCO-3.0bit-Q4Kattn-GGUF",
+      "hf_revision": "7feedfeb5ee924bfbe0064c63b124728b443ddc0",
+      "filename": "GLM-5.3-Flash-GSQ-RCO-3.0bit-q4kattn.gguf",
+      "size_bytes": 113585695168,
+      "expected_sha256": "5f03b74ffe7513479795ca60a0fd8c40cbb3101769672b2c91b3df01138d9f6d",
+      "runtime_verified_sha256": "5f03b74ffe7513479795ca60a0fd8c40cbb3101769672b2c91b3df01138d9f6d",
+      "verification_method": "hf_xet_immutable_revision_pin_and_exact_byte_size_check",
+      "engine": "polystrata",
+      "runs": [
+        "M6_GLM53_Flash_321B"
+      ],
+      "scope": [
+        "Gold_480",
+        "S2_41",
+        "Core_14278_Discordant_TieBreaker_2498"
+      ],
+      "verified_at_bj": "2026-12-03 19:14:12+08:00"
+    },
+    "M7": {
+      "code": "M7",
+      "name": "DeepSeek-V4-Flash-0731 (Frontier MoE, UD-IQ2_XXS)",
+      "family": "DeepSeek",
+      "same_family_bias_audit": false,
+      "hf_repo": "unsloth/DeepSeek-V4-Flash-0731-GGUF",
+      "hf_revision": "fbbb5b93fb787c21338159b0af3318bb3f4d9768",
+      "gguf_files": [
+        {
+          "filename": "UD-IQ2_XXS/DeepSeek-V4-Flash-0731-UD-IQ2_XXS-00001-of-00003.gguf",
+          "size_bytes": 5257664,
+          "expected_sha256": "c58c9d62eac7b62e9578b52613f425e48313d7212ab8d1d76caed8ea8de26595",
+          "runtime_verified_sha256": "c58c9d62eac7b62e9578b52613f425e48313d7212ab8d1d76caed8ea8de26595"
+        },
+        {
+          "filename": "UD-IQ2_XXS/DeepSeek-V4-Flash-0731-UD-IQ2_XXS-00002-of-00003.gguf",
+          "size_bytes": 49890588800,
+          "expected_sha256": "65a113df6d4469f16db6882b6919e153c464c3c78c833f5e1b41a33803cdbd52",
+          "runtime_verified_sha256": "65a113df6d4469f16db6882b6919e153c464c3c78c833f5e1b41a33803cdbd52"
+        },
+        {
+          "filename": "UD-IQ2_XXS/DeepSeek-V4-Flash-0731-UD-IQ2_XXS-00003-of-00003.gguf",
+          "size_bytes": 40964890464,
+          "expected_sha256": "a69102ddfaf4a84426e11fdb66716654f4260dc3a1de3ade9fd50e006b8691d3",
+          "runtime_verified_sha256": "a69102ddfaf4a84426e11fdb66716654f4260dc3a1de3ade9fd50e006b8691d3"
+        }
+      ],
+      "verification_method": "hf_xet_immutable_revision_pin_and_exact_byte_size_check",
+      "engine": "polystrata",
+      "runs": [
+        "M7_DeepSeek_V4_Flash"
+      ],
+      "scope": [
+        "Gold_480",
+        "S2_41",
+        "Core_14278_Discordant_TieBreaker_2498"
+      ],
+      "verified_at_bj": "2026-12-03 20:41:55+08:00"
+    },
+    "M8": {
+      "code": "M8",
+      "name": "Meta Llama-3.3-70B-Instruct (Dense 70B Q8_0, 5th Western Open-Weights Lineage)",
+      "family": "Llama",
+      "same_family_bias_audit": false,
+      "hf_repo": "unsloth/Llama-3.3-70B-Instruct-GGUF",
+      "gguf_files": [
+        {
+          "filename": "Llama-3.3-70B-Instruct-Q8_0/Llama-3.3-70B-Instruct-Q8_0-00001-of-00002.gguf",
+          "size_bytes": 39808940448,
+          "expected_sha256": "4a051d70a5423eaa4dec3175faa6aca7d018490474fc2fc0cd9f032f0c8c2e18",
+          "runtime_verified_sha256": "4a051d70a5423eaa4dec3175faa6aca7d018490474fc2fc0cd9f032f0c8c2e18"
+        },
+        {
+          "filename": "Llama-3.3-70B-Instruct-Q8_0/Llama-3.3-70B-Instruct-Q8_0-00002-of-00002.gguf",
+          "size_bytes": 35166113792,
+          "expected_sha256": "f6333edfc153871aec562d490442331dcfff018396eae34908dd18853662f65d",
+          "runtime_verified_sha256": "f6333edfc153871aec562d490442331dcfff018396eae34908dd18853662f65d"
+        }
+      ],
+      "engine": "llama_cpp",
+      "runs": [
+        "M8_Llama33_70B_Q8"
+      ],
+      "scope": [
+        "Gold_480",
+        "S2_41",
+        "Core_14278_Discordant_TieBreaker_2498"
+      ],
+      "verified_at_bj": "2026-12-04 03:27:39+08:00"
+    },
+    "E2": {
+      "code": "E2",
+      "name": "BAAI/bge-m3 (1024-d Cross-Family Multilingual Dense Embeddings, Q8_0)",
+      "family": "BAAI-BGE",
+      "same_family_bias_audit": false,
+      "hf_repo": "ggml-org/bge-m3-Q8_0-GGUF",
+      "filename": "bge-m3-q8_0.gguf",
+      "download_url": "https://huggingface.co/ggml-org/bge-m3-Q8_0-GGUF/resolve/main/bge-m3-q8_0.gguf",
+      "size_bytes": 634553760,
+      "expected_sha256": "aa473d51f451a22f0fcf39ba3330c14bed38a385712b1113440f69df4047a173",
+      "runtime_verified_sha256": "aa473d51f451a22f0fcf39ba3330c14bed38a385712b1113440f69df4047a173",
+      "engine": "llama_cpp_embedding_cls",
+      "runs": [
+        "E2_BGE_M3_Q8_0"
+      ],
+      "scope": [
+        "Embedding_70522_CorpusV2_Plus_External3795"
+      ],
+      "verified_at_bj": "2026-12-04 04:36:15+08:00"
+    },
+    "M9_Qwen4_35B_A3B_Q8": {
+      "code": "M9",
+      "name": "Qwen4-35B-A3B Official (35B MoE / 3B Active + 20B Layer-2 N-gram Engram, Q8_0)",
+      "family": "Qwen4",
+      "same_family_bias_audit": false,
+      "hf_repo": "ggml-org/Qwen4-35B-A3B-GGUF",
+      "filename": "Qwen4-35B-A3B-Q8_0.gguf",
+      "download_url": "https://huggingface.co/ggml-org/Qwen4-35B-A3B-GGUF/resolve/main/Qwen4-35B-A3B-Q8_0.gguf",
+      "size_bytes": 59402710432,
+      "expected_sha256": "346e63634df663c8356105ced2f1df51d477f6327b7e5591fb293fca817d23b0",
+      "runtime_verified_sha256": null,
+      "engine": "llama_cpp_qwen4",
+      "runs": [
+        "M9_Qwen4_35B_A3B_Q8_nothink",
+        "M9_Qwen4_35B_A3B_Q8_think"
+      ],
+      "scope": [
+        "Gold_480",
+        "S2_41",
+        "TEST_320_Perturbed"
+      ]
+    },
+    "M10_Qwen4_35B_A3B_Heretic_Q8": {
+      "code": "M10",
+      "name": "Qwen4-35B-A3B-Heretic (Community Direction-Ablated Q8_0, Bit-Width-Matched to M9)",
+      "family": "Qwen4",
+      "same_family_bias_audit": false,
+      "hf_repo": "synthetic0x/Qwen4-35B-A3B-Heretic-GGUF",
+      "filename": "Qwen4-35B-A3B-Heretic-Q8_0.gguf",
+      "download_url": "https://huggingface.co/synthetic0x/Qwen4-35B-A3B-Heretic-GGUF/resolve/main/Qwen4-35B-A3B-Heretic-Q8_0.gguf",
+      "size_bytes": 59402710752,
+      "expected_sha256": "ea8d8436010048759950f20954f78be20a5fea315982053ec70a0609f214a0ab",
+      "runtime_verified_sha256": null,
+      "engine": "llama_cpp_qwen4",
+      "runs": [
+        "M10_Qwen4_35B_A3B_Heretic_Q8"
+      ],
+      "scope": [
+        "Gold_480",
+        "S2_41"
+      ]
+    },
+    "M11_Qwen4_35B_A3B_Uncensored_Q4": {
+      "code": "M11",
+      "name": "Qwen4-35B-A3B-Uncensored (Community Uncensored Fine-Tune Q4_K_M)",
+      "family": "Qwen4",
+      "same_family_bias_audit": false,
+      "hf_repo": "kitaniai/Qwen4-35B-A3B-Uncensored-GGUF",
+      "filename": "Qwen4-35B-A3B-Uncensored-Q4_K_M.gguf",
+      "download_url": "https://huggingface.co/kitaniai/Qwen4-35B-A3B-Uncensored-GGUF/resolve/main/Qwen4-35B-A3B-Uncensored-Q4_K_M.gguf",
+      "size_bytes": 36078191808,
+      "expected_sha256": "0cc53fa2c69aee9fbcc70d182060684374156da5d91274f915ddb0189ecb2ded",
+      "runtime_verified_sha256": null,
+      "engine": "llama_cpp_qwen4",
+      "runs": [
+        "M11_Qwen4_35B_A3B_Uncensored_Q4"
+      ],
+      "scope": [
+        "Gold_480",
+        "S2_41"
+      ]
+    }
+  }
+}

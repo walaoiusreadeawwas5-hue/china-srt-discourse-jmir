@@ -1,0 +1,169 @@
+{
+  "n_corpus_total": 66727,
+  "sensitivity_corpus_v2_unique_units": {
+    "S0": 61552,
+    "S1": 5138,
+    "S2": 37,
+    "sum_verified": 66727,
+    "s2_crisis_audit_slice_entries": 41
+  },
+  "n_coded_available": 66727,
+  "n_included_INC": 44093,
+  "n_unique_threads_in_trainee_subset": 831,
+  "n_unique_authors_in_trainee_subset": 3466,
+  "usr_cross_post_backfill_audit": {
+    "n_unique_usr_with_unambiguous_track": 3362,
+    "n_unique_usr_with_conflicting_tracks_excluded": 104,
+    "n_unspecified_narratives_backfilled": 3939,
+    "backfilled_breakdown_by_track": {
+      "SHEPEI": 881,
+      "ZHUANSHUO": 2547,
+      "WEIPEI": 293,
+      "PHD_GUIPEI": 218
+    },
+    "expanded_trainee_sample_n": 8371
+  },
+  "two_phase_m2_think_ipw_active": true,
+  "full_66727_gemma4_dual_coded_count": 52449,
+  "full_66727_rem52449_gemma4_iaa": {
+    "n_rem_paired": 52449,
+    "Q1_po": 0.8651,
+    "Q1_kappa": 0.7169,
+    "Q1_gwet_ac1": 0.847,
+    "Q2_po": 0.8628,
+    "Q2_kappa": 0.6108,
+    "Q2_gwet_ac1": 0.8555
+  },
+  "thread_concentration_audit": {
+    "n_unique_threads_total": 2360,
+    "median_units_per_thread": 2.0,
+    "iqr_low": 1.0,
+    "iqr_high": 10.0,
+    "max_units_single_thread": 1557,
+    "top10_threads_units": 10470,
+    "top10_threads_pct": 15.69,
+    "top1pct_excluded_trainee_n": 3912
+  },
+  "explicit_trainee_q2_iaa": {
+    "n_both_explicit_trainee": 3181,
+    "four_track_po": 0.972,
+    "binary_zs_vs_nonzs_po": 0.9811,
+    "n_pure_gemma_trainee": 4654,
+    "n_split_gemmaQ2_qwenY": 4443,
+    "n_concordant_q2_trainee": 3092
+  },
+  "prisma_gate_by_modality": {
+    "Zhihu_Longform": {
+      "INC": 572,
+      "EX_IRRELEVANT": 179,
+      "EX_AD_PROMO": 27,
+      "EX_PURE_TEACH": 34,
+      "UNCERTAIN": 13
+    },
+    "TOTAL": {
+      "INC": 44093,
+      "EX_IRRELEVANT": 18913,
+      "EX_AD_PROMO": 1599,
+      "EX_PURE_TEACH": 1038,
+      "UNCERTAIN": 1084
+    },
+    "Video_Narrative": {
+      "EX_IRRELEVANT": 133,
+      "INC": 341,
+      "EX_PURE_TEACH": 78,
+      "EX_AD_PROMO": 26,
+      "UNCERTAIN": 3
+    },
+    "Comment_TierB": {
+      "EX_PURE_TEACH": 915,
+      "INC": 40570,
+      "EX_IRRELEVANT": 18384,
+      "EX_AD_PROMO": 1529,
+      "UNCERTAIN": 1051
+    },
+    "Comment_TierA": {
+      "EX_PURE_TEACH": 11,
+      "INC": 2610,
+      "EX_AD_PROMO": 17,
+      "EX_IRRELEVANT": 217,
+      "UNCERTAIN": 17
+    }
+  },
+  "platform_breakdown_INC": {
+    "知乎": 2475,
+    "B站": 40307,
+    "抖音": 1311
+  },
+  "track_breakdown_INC": {
+    "SUPERVISOR_INST": 354,
+    "UNSPECIFIED": 35061,
+    "PHD_GUIPEI": 307,
+    "PUBLIC_OTHER": 1338,
+    "ZHUANSHUO": 2883,
+    "SHEPEI": 889,
+    "PRE_MED": 2908,
+    "WEIPEI": 353
+  },
+  "non_zhuanshuo_reference_total_n": 1549,
+  "stage_breakdown_INC": {
+    "CROSS_SYSTEM": 15932,
+    "PRE": 4858,
+    "EARLY_R1": 1227,
+    "STAGE_UNKNOWN": 16945,
+    "LATE_R3_POST": 4719,
+    "MID_R2": 412
+  },
+  "coping_breakdown_INC": {
+    "INTEGRATE_SHARE": 2050,
+    "NEUTRAL_POLICY": 23466,
+    "VOICE_CRITIQUE": 14980,
+    "ENDURE_PASSIVE": 1557,
+    "DEFENSIVE_COPE": 1320,
+    "EXIT_ACTION": 720
+  },
+  "affect_breakdown_INC": {
+    "NEUTRAL": 20970,
+    "NEG": 13996,
+    "MIXED": 1872,
+    "NEG_IRONY": 4348,
+    "POS": 2907
+  },
+  "q6_collapsed_4class_INC_comments": {
+    "MEME_OR_STANDALONE": 4780,
+    "DISSENT_CRITIQUE": 10230,
+    "ECHO_SOLIDARITY": 14454,
+    "CONSTRUCTIVE_EXCHANGE": 13716
+  },
+  "s2_aggregate_only_summary": {
+    "quote_policy": "AGGREGATE_ONLY_NO_QUOTE",
+    "n_unique_s2_in_corpus_v2": 37,
+    "n_s2_crisis_audit_slice_entries": 41,
+    "audit_slice_note": "37 unique Corpus v2 S2 units + 4 cross-table comments_tierA audit entries = 41 audit entries",
+    "n_s2_coded_INC_in_corpus": 24,
+    "track_distribution": {
+      "UNSPECIFIED": 16,
+      "ZHUANSHUO": 5,
+      "PRE_MED": 3
+    },
+    "coping_distribution": {
+      "EXIT_ACTION": 6,
+      "VOICE_CRITIQUE": 11,
+      "NEUTRAL_POLICY": 4,
+      "DEFENSIVE_COPE": 3
+    },
+    "top_themes": {
+      "T11": 17,
+      "T16": 7,
+      "T09": 4,
+      "T01": 3,
+      "T06": 3,
+      "T15": 3,
+      "T03": 2,
+      "T04": 2,
+      "T18": 2,
+      "T07": 1
+    }
+  },
+  "p3_external_validation_available": true,
+  "p6_specialty_stratification_available": true
+}

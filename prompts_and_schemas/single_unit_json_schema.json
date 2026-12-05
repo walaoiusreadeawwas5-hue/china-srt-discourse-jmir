@@ -1,0 +1,129 @@
+{
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "unit_id",
+    "Q1",
+    "Q2",
+    "Q3",
+    "Q4",
+    "Q5",
+    "has_irony",
+    "Q6",
+    "themes",
+    "evidence_span"
+  ],
+  "properties": {
+    "unit_id": {
+      "type": "string"
+    },
+    "Q1": {
+      "type": "string",
+      "enum": [
+        "INC",
+        "UNCERTAIN",
+        "EX_PURE_TEACH",
+        "EX_AD_PROMO",
+        "EX_IRRELEVANT"
+      ]
+    },
+    "Q2": {
+      "type": "string",
+      "enum": [
+        "ZHUANSHUO",
+        "SHEPEI",
+        "WEIPEI",
+        "PHD_GUIPEI",
+        "PRE_MED",
+        "SUPERVISOR_INST",
+        "PUBLIC_OTHER",
+        "UNSPECIFIED",
+        "NA"
+      ]
+    },
+    "Q3": {
+      "type": "string",
+      "enum": [
+        "PRE",
+        "EARLY_R1",
+        "MID_R2",
+        "LATE_R3_POST",
+        "CROSS_SYSTEM",
+        "STAGE_UNKNOWN",
+        "NA"
+      ]
+    },
+    "Q4": {
+      "type": "string",
+      "enum": [
+        "EXIT_ACTION",
+        "DEFENSIVE_COPE",
+        "VOICE_CRITIQUE",
+        "ENDURE_PASSIVE",
+        "INTEGRATE_SHARE",
+        "NEUTRAL_POLICY",
+        "NA"
+      ]
+    },
+    "Q5": {
+      "type": "string",
+      "enum": [
+        "NEG",
+        "NEG_IRONY",
+        "MIXED",
+        "NEUTRAL",
+        "POS",
+        "NA"
+      ]
+    },
+    "has_irony": {
+      "type": "boolean"
+    },
+    "Q6": {
+      "type": "string",
+      "enum": [
+        "ECHO_STORY",
+        "SUPPORT",
+        "CALM_ADVICE",
+        "MILD_COUNTER",
+        "HOSTILE_BLAME",
+        "ASK_HELP",
+        "MEME_IRONY",
+        "INDEPENDENT_UNCLEAR",
+        "NA"
+      ]
+    },
+    "themes": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "enum": [
+          "T01",
+          "T02",
+          "T03",
+          "T04",
+          "T05",
+          "T06",
+          "T07",
+          "T08",
+          "T09",
+          "T10",
+          "T11",
+          "T12",
+          "T13",
+          "T14",
+          "T15",
+          "T16",
+          "T17",
+          "T18",
+          "T99"
+        ]
+      },
+      "maxItems": 4
+    },
+    "evidence_span": {
+      "type": "string",
+      "maxLength": 60
+    }
+  }
+}
