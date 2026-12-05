@@ -1,13 +1,12 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
 """
-Standalone 1-Command Reproducibility & Table-Consistency Verifier.
-Requires only Python 3.9+ standard library (`json`, `csv`, `math`).
+Check selected published aggregates using the Python 3.9+ standard library.
 
-Verifies that all aggregated statistical tables, multi-lineage benchmark composite scores,
-Rogan-Gladen misclassification-adjusted screening proportions, multilevel GLM / Mantel-Haenszel
-effect estimates, and parent-thread block-permutation manifold statistics in this repository
-reproduce the exact numbers reported in the manuscript (Tables 1-3, Tables S4b, S6, and S7).
+Checks corpus totals, composite scores recomputed from saved component metrics,
+selected saved odds ratios, and the embedding-analysis sample count. Displays
+additional stored estimates for reference. Record-level model fitting and
+inference require the corresponding controlled-access inputs.
 """
 from __future__ import annotations
 
@@ -29,7 +28,7 @@ def main() -> None:
     p3 = json.loads((OUT / "manuscript_tables/p3_external_validation_summary.json").read_text(encoding="utf-8"))
     p6 = json.loads((OUT / "manuscript_tables/p6_specialty_interaction_summary.json").read_text(encoding="utf-8"))
 
-    # 1. Table 1 & Three-Tier Privacy Totals
+    # Check corpus counts and privacy-tier totals against the published values.
     n_tot = st["n_corpus_total"]
     n_inc = st["n_included_INC"]
     sens = st["sensitivity_corpus_v2_unique_units"]
@@ -38,12 +37,14 @@ def main() -> None:
     assert sens["S0"] + sens["S1"] + sens["S2"] == n_tot
     rg = sup["M7_rogan_gladen_gate_prevalence"]
     print(
-        f"[PASS] Table 1 & Rogan-Gladen: Included = {n_inc:,}/{n_tot:,} ({100*n_inc/n_tot:.1f}%); "
-        f"Rogan-Gladen = {100*rg['rogan_gladen_adjusted_proportion']:.1f}% "
+        f"[PASS] Corpus and privacy-tier totals: Included = {n_inc:,}/{n_tot:,} ({100*n_inc/n_tot:.1f}%)"
+    )
+    print(
+        f"[INFO] Stored Rogan-Gladen estimate = {100*rg['rogan_gladen_adjusted_proportion']:.1f}% "
         f"(95% CI {100*rg['rogan_gladen_95ci'][0]:.1f}%-{100*rg['rogan_gladen_95ci'][1]:.1f}%)"
     )
 
-    # 2. Table 2 & Table S4b Exact Composite Formula Verification across all 16 Checkpoints
+    # Recompute each composite score from the saved test-set component metrics.
     for mk, mobj in ev["models"].items():
         ms = mobj["splits"]["TEST_320_LOCKED"]
         mean_q26 = (
@@ -67,7 +68,7 @@ def main() -> None:
         f"{ev['models']['M2_Q8_think']['splits']['TEST_320_LOCKED']['composite_selection_score']:.4f})"
     )
 
-    # 3. Table 3 & Table S6 Multilevel GLM / MH / Backfill / Sub-Track Verification
+    # Check selected saved effect estimates and the reported log-odds reduction.
     n1_rows = {}
     with open(OUT / "manuscript_tables/table3b_n1_multilevel_ipw_qba_suite.csv", encoding="utf-8-sig") as f:
         for r in csv.DictReader(f):
@@ -88,16 +89,17 @@ def main() -> None:
         f"T11 vs Doctoral aOR = {float(dis_rows['T11']['vs_PHD_GUIPEI_cluster_mv_aOR']):.2f}"
     )
 
-    # 4. Mean-Centered 4,096-d Embedding Manifold & Out-of-Platform / Specialty Checks
+    # Check the embedding-analysis count, then display stored summary metrics.
     m8 = sup["M8_N4_centered_manifold_and_thread_block_permutation"]["mean_centered_4096d"]
     assert tri["n_included_analyzed"] == 44093
+    print(f"[PASS] Embedding-analysis sample count = {tri['n_included_analyzed']:,}")
     print(
-        f"[PASS] Figure 4 & Table S7: Centered 4,096-d cosine diff = +{m8['coherence_diff_micro']:.3f} "
+        f"[INFO] Stored Figure 4 & Table S7 summaries: Centered 4,096-d cosine diff = +{m8['coherence_diff_micro']:.3f} "
         f"(Hungarian mean = {m8['hungarian_aligned_mean_cosine_centered']:.3f}); "
         f"Out-of-platform N = {p3['n_external_total']:,} (included n = {p3['n_included_INC']:,}); "
         f"Explicit-specialty narratives n = {p6['n_inc_with_explicit_specialty']:,}"
     )
-    print("\nALL REPRODUCIBILITY CHECKS PASSED.")
+    print("\nALL AGGREGATE CONSISTENCY CHECKS PASSED.")
 
 
 if __name__ == "__main__":

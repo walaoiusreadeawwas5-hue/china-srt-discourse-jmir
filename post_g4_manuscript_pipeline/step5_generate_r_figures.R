@@ -1,20 +1,12 @@
 # ==============================================================================
-# Post-G4 Module 5 (Peer-Review Convergence R3 Upgraded): Figures 2, 3, and 4
-# Executed via Windows R 4.5.3 (`cairo_pdf` + `svglite`) -> Mac Adobe Illustrator 2026 (`.ai` + `.pdf` + 300 DPI `.png`)
+# Export manuscript Figures 2, 3, and 4 from saved analysis outputs.
+# Figures 2 and 3 use the aggregate CSV and JSON files in this repository.
+# Figure 4 additionally requires unit-level UMAP coordinates. Its island labels
+# use the corresponding annotation file. See README.md for data access details.
 #
-# Resolves 100% of R1 + R2 Peer-Review Visual & Methodological Critiques:
-#   - Figure 2a: Unclipped x-axis (`0.16` to `1.02`) eliminating Llama Coping isolated vertical-tick artifact and silent CI clipping;
-#                clean de-jargoned benchmark axis title (no colloquial "Pure-Human" or author initials).
-#   - Figure 2b: High-visibility Pareto frontier (`linewidth = 0.65`), non-crossing leader lines, wider y-axis right margin
-#                away from tag `b`, and lifted `Off-scale` note clear of x-axis.
-#   - Figure 2c: Explicitly labeled as Inter-Model Agreement (`Qwen3.8 × Gemma-4`), distinct from ground-truth accuracy.
-#   - Figure 3a: Foregrounds Thread-Clustered Multivariable GLM `aOR` (solid circles + bold 95% CI whiskers) as primary estimator (`N3`),
-#                paired with Stratified Mantel-Haenszel `OR` (open diamonds + thin 95% CI whiskers); readable track headers.
-#   - Figure 3b: Plots the 5 substantive non-tautological themes (`T02, T04, T06, T09, T11`, removing definition-coupled `T13/T14`)
-#                as a grouped cross-sectional point-interval chart (`geom_pointrange`, zero longitudinal lines, `N2`).
-#   - Figure 3c: Adds group sample sizes `(n=...)` on y-axis labels, readable English group names, and crisp `%` callouts.
-#   - Figure 4a: Domain-colored theme centroids (`D1–D4`), de-crossed central `ggrepel` labels, and synchronized island `n` (`1,245 / 1,086 / 896`).
-#   - Figure 4b: Explicitly labeled `Hungarian-Aligned K-Means Clusters` and `PCA-50 Space` (`M8`).
+# Run with Rscript. An optional first argument selects the analysis root.
+# Default root: the repository containing this script.
+# Output: PDF and SVG files in post_g4_manuscript_pipeline/outputs/figures_raw_r.
 # ==============================================================================
 
 suppressPackageStartupMessages({
@@ -30,7 +22,15 @@ suppressPackageStartupMessages({
 })
 
 args <- commandArgs(trailingOnly = TRUE)
-base_dir <- ifelse(length(args) >= 1, args[1], "J:/mind/research_clean")
+script_file <- grep("^--file=", commandArgs(trailingOnly = FALSE), value = TRUE)
+base_dir <- if (length(args) >= 1) {
+  args[1]
+} else if (length(script_file) == 1) {
+  dirname(dirname(normalizePath(sub("^--file=", "", script_file), mustWork = TRUE)))
+} else {
+  getwd()
+}
+base_dir <- normalizePath(base_dir, winslash = "/", mustWork = TRUE)
 
 eval_csv_protected <- file.path(base_dir, "post_g4_manuscript_pipeline/outputs/manuscript_tables/gold_480_eval_reports/gold_480_leaderboard_flat.csv")
 eval_csv_fallback  <- file.path(base_dir, "colab_g4_bundle/outputs/eval_reports/gold_480_leaderboard_flat.csv")
@@ -417,6 +417,9 @@ if (file.exists(eval_csv) && file.exists(iaa_json)) {
   fig2 <- p2a / row2_f2 + plot_layout(heights = c(0.95, 1.0))
   ggsave(file.path(fig_dir, "Figure2_MultiLineage_Benchmark.pdf"), fig2, width = 183, height = 128, units = "mm", device = cairo_pdf)
   ggsave(file.path(fig_dir, "Figure2_MultiLineage_Benchmark.svg"), fig2, width = 183, height = 128, units = "mm", device = svglite)
+  message("Saved Figure 2 as PDF and SVG.")
+} else {
+  message("Skipping Figure 2 because a benchmark or agreement input file is unavailable.")
 }
 
 # ==============================================================================
@@ -636,6 +639,9 @@ if (file.exists(forest_csv) && file.exists(t2b_csv)) {
 
   ggsave(file.path(fig_dir, "Figure3_FourCertificates_Epidemiology.pdf"), fig3, width = 183, height = 168, units = "mm", device = cairo_pdf)
   ggsave(file.path(fig_dir, "Figure3_FourCertificates_Epidemiology.svg"), fig3, width = 183, height = 168, units = "mm", device = svglite)
+  message("Saved Figure 3 as PDF and SVG.")
+} else {
+  message("Skipping Figure 3 because a forest or coping input file is unavailable.")
 }
 
 # ==============================================================================
@@ -775,6 +781,9 @@ if (file.exists(umap_csv) && file.exists(cos_csv)) {
   fig4 <- (p4a | p4b) + plot_layout(widths = c(1.08, 1.0))
   ggsave(file.path(fig_dir, "Figure4_UMAP_Triangulation.pdf"), fig4, width = 183, height = 108, units = "mm", device = cairo_pdf)
   ggsave(file.path(fig_dir, "Figure4_UMAP_Triangulation.svg"), fig4, width = 183, height = 108, units = "mm", device = svglite)
+  message("Saved Figure 4 as PDF and SVG.")
+} else {
+  message("Skipping Figure 4 because UMAP coordinates or the cosine matrix are unavailable. See README.md for required inputs.")
 }
 
-cat("[step5_generate_r_figures.R] Completed Peer-Review Convergence R3 Figures 2, 3, and 4!\n")
+cat("Figure export finished. Output directory:", fig_dir, "\n")

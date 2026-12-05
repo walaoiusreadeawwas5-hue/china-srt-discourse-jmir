@@ -17,20 +17,65 @@ This repository provides the operational codebook, deterministic prompt template
 
 ---
 
-## Quick Verification (Zero External Data Required)
+## Getting Started
 
-Using Python 3.9+ (standard library only), run the standalone reproducibility verifier from the repository root to check all aggregated tables, composite benchmark scores across 16 open-weights checkpoints, Rogan–Gladen misclassification-adjusted screening proportions, multilevel logistic regression estimates, and embedding manifold statistics:
+Download the repository or clone it, then run the commands below from its root directory.
+
+```bash
+git clone https://github.com/walaoiusreadeawwas5-hue/china-srt-discourse-jmir.git
+cd china-srt-discourse-jmir
+```
+
+### Check the Published Aggregates
+
+Run the consistency check with Python 3.9+ and its standard library.
 
 ```bash
 python3 verify_published_results.py
 ```
 
-To regenerate the multi-panel statistical figures (`Figures 2–4`) from the aggregated summary tables in R (`>= 4.4`):
+The command checks corpus and privacy-tier totals, recomputes composite benchmark scores from saved component metrics, checks selected saved odds ratios and their reported log-odds reduction, and checks the embedding-analysis sample count.
+
+It also displays stored Rogan–Gladen estimates, embedding statistics, and external-check summaries for reference. These values come from the supplied result files. Record-level model fitting and model inference require the corresponding controlled-access inputs described below.
+
+A successful run ends with `ALL AGGREGATE CONSISTENCY CHECKS PASSED.` An assertion failure produces a nonzero exit status.
+
+This check was tested with Python 3.9.6.
+
+### Export Figures from the Published Aggregates
+
+Use R 4.4 or later. The figure script uses Arial and Cairo PDF support. Install the required R packages, then run the export script.
 
 ```bash
 Rscript environment.R
 Rscript post_g4_manuscript_pipeline/step5_generate_r_figures.R
 ```
+
+The script locates the repository relative to its own file and exports Figures 2 and 3 from the included CSV and JSON summaries. It writes PDF and SVG files to `post_g4_manuscript_pipeline/outputs/figures_raw_r/` and reports each completed export. The publication PNGs are in `figures/`.
+
+The Figure 2 and Figure 3 exports were tested with R 4.5.3 on Windows, including paths containing spaces and execution from another working directory.
+
+An optional first argument selects another analysis root containing the same input subdirectories.
+
+```bash
+Rscript post_g4_manuscript_pipeline/step5_generate_r_figures.R "/path/to/analysis-root"
+```
+
+Figure 4 regeneration additionally requires `outputs/umap_triangulation/umap_coords_included.csv` under `post_g4_manuscript_pipeline/`. Its island labels use `umap_outer_islands_annotations.csv` in the same directory. Access to these unit-level materials is subject to the data governance process below. With the public repository inputs, the script reports Figure 4 as skipped. The aggregate cosine matrices and the publication PNG are available for inspection.
+
+### Analysis Environment and Inputs
+
+For work with the full analysis scripts, install the Python dependencies in a virtual environment using `python3 -m pip install -r requirements.txt`. The file lists minimum dependency requirements. The aggregate consistency check above runs independently of these packages.
+
+The full workflow uses de-identified record-level data, adjudicated labels, prediction checkpoints, embedding arrays, and model files. Their access conditions and hardware requirements depend on the selected stage. The model manifest records weight-file hashes, and the inference runner specifies its llama.cpp release and generation settings. Stage 2 transcription additionally uses CUDA-compatible PyTorch, FunASR, and FFmpeg, with `FFMPEG_BIN` available to select the FFmpeg executable.
+
+| Task | Entry point | Inputs and outputs |
+| --- | --- | --- |
+| Check selected published aggregates | `verify_published_results.py` | Included summaries → console checks and stored estimates |
+| Export Figures 2 and 3 | `post_g4_manuscript_pipeline/step5_generate_r_figures.R` | Included benchmark, agreement, and statistical tables → PDF/SVG files |
+| Regenerate Figure 4 | Same R script | Unit-level coordinates, optional island annotations, and aggregate cosine matrix → PDF/SVG files |
+| Recompute corpus tables and regression models | `post_g4_manuscript_pipeline/step2_corpus_stats_and_models.py` | Record-level analytical inputs and prediction checkpoints → statistical tables |
+| Recompute benchmark evaluations | `colab_g4_bundle/eval_gold_480.py` and `post_g4_manuscript_pipeline/step1c_pure_human_gold480_evaluation.py` | Adjudicated labels, clinician annotations, and predictions → evaluation summaries |
 
 ---
 
@@ -38,7 +83,7 @@ Rscript post_g4_manuscript_pipeline/step5_generate_r_figures.R
 
 ```text
 china-srt-discourse-jmir/
-├── verify_published_results.py            # 1-command verification of Tables 1–3, S4b, S6, S7 & Figure metrics
+├── verify_published_results.py            # Selected aggregate consistency checks and stored result summaries
 ├── codebook/
 │   ├── operational_codebook.json          # Finalized 6-dimension (Q1–Q6) & 18-theme (T01–T18) codebook
 │   └── Supplementary_Table_S1_Codebook_and_Prompts.md
@@ -50,7 +95,7 @@ china-srt-discourse-jmir/
 │   └── comment_microbatch_18_json_schema.json
 ├── preprocessing/
 │   ├── stage1_clean_and_deid.py           # Offline salted HMAC-SHA256 pseudonymization, regex PII scrub, S0–S2 tiering
-│   └── stage2_batch_asr_transcription.py  # Local 16-kHz FunASR (Seaco-Paraformer-Large) + VAD + keyframe OCR
+│   └── stage2_batch_asr_transcription.py  # Local 16-kHz FunASR (Seaco-Paraformer-Large), VAD, and de-identification
 ├── colab_g4_bundle/
 │   ├── schemas_and_prompts.py             # Prompt builders, GBNF JSON schema generators, post-level chunk aggregator
 │   ├── g4_pipeline_runner.py              # Deterministic llama.cpp runner (temp=0.0, top_p=1.0, seed=20261202)
@@ -65,7 +110,7 @@ china-srt-discourse-jmir/
 │   ├── build_fig1_omnigraffle.py          # Parameterized study architecture diagram specification (Figure 1)
 │   └── outputs/                           # Privacy-verified aggregated statistical tables & cosine matrices (zero raw text)
 ├── figures/                               # 300-DPI publication figures (Figure_1.png – Figure_4.png)
-├── requirements.txt                       # Python dependencies for full pipeline execution
+├── requirements.txt                       # Python analysis dependencies and optional preprocessing requirements
 ├── environment.R                          # R package installer/checker for Figures 2–4
 ├── CITATION.cff                           # Citation metadata
 ├── .zenodo.json                           # Zenodo archival metadata

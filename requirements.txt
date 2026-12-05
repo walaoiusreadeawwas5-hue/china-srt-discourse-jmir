@@ -1,3 +1,6 @@
+# Dependencies for the analysis scripts and model downloader.
+# The aggregate consistency check uses only the Python standard library.
+# Version bounds below specify minimum package requirements.
 numpy>=1.26.0
 pandas>=2.1.0
 scipy>=1.11.0
@@ -5,6 +8,11 @@ statsmodels>=0.14.1
 scikit-learn>=1.4.0
 umap-learn>=0.5.5
 requests>=2.31.0
-# Optional for Stage 2 audiovisual transcription:
+huggingface_hub
+
+# Optional Pydantic v2 validation (a standard-library validator is also available):
+# pydantic>=2,<3
+# Optional for Stage 2 audiovisual preprocessing:
 # funasr>=1.1.0
 # rapidocr-onnxruntime>=1.3.0
+# Stage 2 ASR also requires a CUDA-compatible PyTorch installation and FFmpeg.
