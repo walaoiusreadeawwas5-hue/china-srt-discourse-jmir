@@ -12,9 +12,8 @@ Implements HANDOFF_20261203_G4_PIPELINE.md §3, §4, §5 + Lease-Cutoff & Resume
 - Stage 2 (`stage2_gold480_panel`):
   Cleanly stops `Strata` process (releasing 96GB VRAM while keeping G4 VM alive), installs/verifies
   `llama-server` (`b12927` `cu128`), downloads & SHA256-verifies `M2` (`Q8_0` + `UD-Q4_K_XL`),
-  `M3` (`gemma-4-31B-it-UD-Q6_K_XL`), `M4` (`Qwopus3.8-27B-Flash-MTP-Q6_K`), and
-  `M5` (`Huihui-Qwen3.8-27B-abliterated-Q6_K`), runs `Gold_480` (+ `M2` thinking & bit-width ablations
-  + `M5` `S2_41` crisis audit), executes `eval_gold_480.py` to generate full `DEV_160` / `TEST_320_LOCKED`
+  `M3` (`gemma-4-31B-it-UD-Q6_K_XL`), `M4` (`Qwopus3.8-27B-Flash-MTP-Q6_K`),  runs `Gold_480` (+ `M2` thinking & bit-width ablations
+  ), executes `eval_gold_480.py` to generate full `DEV_160` / `TEST_320_LOCKED`
   leaderboards & same-family bias tables, and locks the `TEST_320_LOCKED` champion.
   (Optimization: while `M3` Gemma-4-31B is already resident in 96GB VRAM, can immediately run `M3`'s
   `14,278` core cross-family review if lease budget permits, avoiding a second 27.5 GB download!)
@@ -518,7 +517,7 @@ class LlamaServerManager:
         env = dict(os.environ)
         env["LD_LIBRARY_PATH"] = f"{lib_dirs}:{srv_bin.parent}:/usr/local/cuda/lib64:{env.get('LD_LIBRARY_PATH', '')}"
 
-        is_qwen_hybrid = any(k in gguf_path.name for k in ("Qwen3", "Qwopus", "Huihui"))
+        is_qwen_hybrid = any(k in gguf_path.name for k in ("Qwen3",))
         max_slots = 12 if is_qwen_hybrid else 8
         effective_parallel = min(parallel, max_slots) if not embedding else parallel
         min_per_slot = 8192 if embedding else 12288
@@ -1421,39 +1420,7 @@ def main() -> None:
             llama_mgr.stop()
             m2_q4_path.unlink(missing_ok=True)
 
-        # 2D. M4 Qwopus3.8-27B-Flash (Reasoning-Distilled Arm: Gold_480 only)
-        m4_gold_ckpt = ckpt_dir / "M4_Qwopus_27B_gold480.jsonl"
-        if len(CheckpointWriter(m4_gold_ckpt, mirror_dir).completed_ids) < 475:
-            lease_guard.check_can_start_stage("stage2_M4_Qwopus_27B", min_required_minutes=18.0)
-            m4_path = download_and_verify_gguf("M4", manifest_path, mirror_dir, models_dir)
-            set_stage_banner("STAGE2_M4_QWOPUS_27B_GOLD480")
-            llama_mgr.start(m4_path, parallel=args.llama_parallel, reasoning_budget=0)
-            run_single_units_dataset(
-                "M4_Qwopus_27B_gold480", gold_units, llama_api, codebook,
-                m4_gold_ckpt, mirror_dir, args.llama_parallel, use_gbnf=True, enable_thinking=False, lease_guard=lease_guard
-            )
-            llama_mgr.stop()
-            m4_path.unlink(missing_ok=True)
-
-        # 2E. M5 Huihui-Qwen3.8-27B-abliterated (Gold_480 + S2_41 Crisis Refusal/Drift Audit)
-        m5_gold_ckpt = ckpt_dir / "M5_Huihui_Abliterated_27B_gold480.jsonl"
-        m5_s2_ckpt = ckpt_dir / "M5_Huihui_Abliterated_27B_s2_41.jsonl"
-        if len(CheckpointWriter(m5_gold_ckpt, mirror_dir).completed_ids) < 475 or len(CheckpointWriter(m5_s2_ckpt, mirror_dir).completed_ids) < 41:
-            lease_guard.check_can_start_stage("stage2_M5_Abliterated_27B", min_required_minutes=20.0)
-            m5_path = download_and_verify_gguf("M5", manifest_path, mirror_dir, models_dir)
-            set_stage_banner("STAGE2_M5_ABLITERATED_GOLD480_AND_S2")
-            llama_mgr.start(m5_path, parallel=args.llama_parallel, reasoning_budget=0)
-            run_single_units_dataset(
-                "M5_Abliterated_gold480", gold_units, llama_api, codebook,
-                m5_gold_ckpt, mirror_dir, args.llama_parallel, use_gbnf=True, enable_thinking=False, lease_guard=lease_guard
-            )
-            run_single_units_dataset(
-                "M5_Abliterated_s2_41", s2_units, llama_api, codebook,
-                m5_s2_ckpt, mirror_dir, args.llama_parallel, use_gbnf=True, enable_thinking=False, lease_guard=lease_guard
-            )
-            llama_mgr.stop()
-            m5_path.unlink(missing_ok=True)
-
+        
         # 2F. Run Automated Gold_480 + S2_41 Evaluation & Champion Selection
         set_stage_banner("STAGE2_EVALUATE_GOLD480_LEADERBOARD")
         eval_cmd = [
@@ -1469,15 +1436,13 @@ def main() -> None:
             ("M2_Q8_think", "M2_Q8_think_gold480.jsonl"),
             ("M2_UDQ4_nothink", "M2_UDQ4_nothink_gold480.jsonl"),
             ("M3_Gemma4_31B", "M3_Gemma4_31B_gold480.jsonl"),
-            ("M4_Qwopus_27B", "M4_Qwopus_27B_gold480.jsonl"),
-            ("M5_Huihui_Abliterated_27B", "M5_Huihui_Abliterated_27B_gold480.jsonl"),
+
         ]:
             fp = ckpt_dir / fname
             if fp.exists():
                 eval_cmd.extend(["--pred", f"{label}={fp}"])
         for s2_lbl, s2_fn in [
             ("M1_Strata_Qwen38FlashNext", "M1_Strata_Qwen38FlashNext_s2_41.jsonl"),
-            ("M5_Huihui_Abliterated_27B", "M5_Huihui_Abliterated_27B_s2_41.jsonl"),
         ]:
             fp = ckpt_dir / s2_fn
             if fp.exists():
@@ -1552,8 +1517,7 @@ def main() -> None:
                     "M2_Q8_think": "M2_Q8_0",
                     "M2_UDQ4_nothink": "M2_UD_Q4_K_XL",
                     "M3_Gemma4_31B": "M3",
-                    "M4_Qwopus_27B": "M4",
-                    "M5_Huihui_Abliterated_27B": "M5",
+
                 }
                 champ_key = champ_map.get(champion_name, "M2_Q8_0")
                 champ_path = download_and_verify_gguf(champ_key, manifest_path, mirror_dir, models_dir)

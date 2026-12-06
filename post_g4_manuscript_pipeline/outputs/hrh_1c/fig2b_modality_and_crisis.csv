@@ -1,0 +1,4 @@
+﻿model_run,label,unweighted_gate_ac1,weighted_gate_ac1,weighted_gate_ac1_lo,weighted_gate_ac1_hi,unweighted_theme_f1,weighted_theme_f1,weighted_theme_f1_lo,weighted_theme_f1_hi,s2_kept,s2_total,s2_pct,s2_lo_pct,s2_hi_pct
+M2_Q8_nothink,Qwen3.8-27B (Standard),0.8707,0.9194,0.8523,0.9718,0.7367,0.7368,0.69,0.7811,22,37,59.5,43.5,73.7
+M2_Q8_think,Qwen3.8-27B (Reasoning),0.8917,0.8817,0.812,0.9477,0.7466,0.7476,0.6965,0.7971,14,37,37.8,24.1,53.9
+M3_Gemma4_31B,Gemma-4-31B-IT,0.8682,0.8941,0.8257,0.9586,0.7674,0.793,0.7503,0.8324,32,37,86.5,72.0,94.1

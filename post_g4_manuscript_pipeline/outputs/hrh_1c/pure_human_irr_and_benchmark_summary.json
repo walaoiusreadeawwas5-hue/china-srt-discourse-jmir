@@ -6,6 +6,8 @@
   "n_dev": 160,
   "n_test_locked": 320,
   "blind_coder_1": {
+    "initials": "YW",
+    "name": "Yuanhang Wang",
     "clinical_role": "Social-recruit standardized residency trainee",
     "sha256": "1309c241e4fe5f76eccb3c13622ec0842925f13e5d627ac951c26371afcb3139",
     "anchor_probes": "15/15 (100.0%)",

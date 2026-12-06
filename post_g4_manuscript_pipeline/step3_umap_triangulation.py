@@ -346,8 +346,6 @@ def main() -> None:
                     "center_dim1": round(cx, 3),
                     "center_dim2": round(cy, 3),
                     "dominant_themes": ";".join(f"{t}({k})" for t, k in top_th),
-                    "s0_top_phrases": " | ".join(f"{s}({k})" for s, k in top_snippets),
-                    "s0_top_threads": " | ".join(f"{s}({k})" for s, k in top_threads),
                 }
             )
 

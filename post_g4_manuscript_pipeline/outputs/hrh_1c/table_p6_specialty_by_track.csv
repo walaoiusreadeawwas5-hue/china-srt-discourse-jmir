@@ -1,0 +1,6 @@
+﻿specialty_cluster,n_inc_explicit_dept,n_explicit_trainee_track,T01_low_pay_pct,T02_dual_burden_pct,T04_ward_scutwork_pct,T06_nightshift_overload_pct,T08_solocall_safety_pct,T11_distress_liminality_pct,T13_job_barrier_pct,T02_ZHUANSHUO_vs_NonZS_aOR,T02_ci95
+Surgical_&_Procedural,590,161,0.0746,0.061,0.1915,0.2797,0.0441,0.0695,0.1322,1.183,0.321-4.356
+Internal_&_Pediatrics,472,98,0.1356,0.0636,0.1716,0.2288,0.0466,0.0784,0.0932,1.85,0.318-10.76
+Acute_Critical_&_Anesthesia,437,74,0.0847,0.0206,0.1419,0.3318,0.0778,0.0938,0.0938,4.694,0.233-94.373
+GeneralPractice_&_Diagnostic,375,118,0.072,0.0533,0.0933,0.112,0.016,0.0533,0.2133,5.035,1.149-22.064
+Other_Clinical_Specialties,920,308,0.1457,0.0576,0.137,0.112,0.0152,0.0902,0.1935,2.646,0.998-7.014

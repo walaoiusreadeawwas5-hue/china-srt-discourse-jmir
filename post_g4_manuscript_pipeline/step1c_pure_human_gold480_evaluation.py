@@ -3,11 +3,11 @@
 """
 Post-G4 Module 1C: Verified Human Gold_480 / Test_320 Benchmark Evaluator.
 - Active Mode 1 (Default while 2nd clinician completes /test320):
-  Evaluates all 16 open-weights LLM checkpoints (`M1`-`M11`) against verified blind resident coder 1
+  Evaluates the matched ~30B dense open-weights checkpoints against verified blind resident coder 1
   (Blind Resident Coder 1, `clinician1_blind_gold480.json`, 480/480 items; zero LLM or automated contamination).
 - Active Mode 2 (Auto-enabled once 2nd genuine clinician + third physician `KZ` complete adjudication):
   Reads `human_gold_480_v2_1_archive/Verified_DualHuman_20261205/adjudicated_final.json` and reports
-  Dual-Clinician Blind IRR (`YW x C2`), `YW vs Adjudicated`, `C2 vs Adjudicated`, and all 16 LLM checkpoints.
+  Dual-Clinician Blind IRR (`YW x C2`), `YW vs Adjudicated`, `C2 vs Adjudicated`, and the matched ~30B dense open-weights checkpoints.
 """
 from __future__ import annotations
 
@@ -294,22 +294,9 @@ def main() -> None:
 
     ckpt_dir = BUNDLE_DIR / "outputs" / "checkpoints"
     model_specs = [
-        ("M1_Strata_Qwen38FlashNext", "M1_Strata_Qwen38FlashNext_gold480.jsonl"),
         ("M2_Q8_nothink", "M2_Q8_nothink_gold480.jsonl"),
         ("M2_Q8_think", "M2_Q8_think_gold480.jsonl"),
-        ("M2_UDQ6_nothink", "M2_UDQ6_nothink_gold480.jsonl"),
-        ("M2_UDQ4_nothink", "M2_UDQ4_nothink_gold480.jsonl"),
-        ("M2_IQ2XXS_nothink", "M2_IQ2XXS_nothink_gold480.jsonl"),
         ("M3_Gemma4_31B", "M3_Gemma4_31B_gold480.jsonl"),
-        ("M4_Qwopus_27B", "M4_Qwopus_27B_gold480.jsonl"),
-        ("M5_Huihui_Abliterated_27B", "M5_Huihui_Abliterated_27B_gold480.jsonl"),
-        ("M6_GLM53_Flash_321B", "M6_GLM53_Flash_321B_gold480.jsonl"),
-        ("M7_DeepSeek_V4_Flash", "M7_DeepSeek_V4_Flash_gold480.jsonl"),
-        ("M8_Llama33_70B_Q8", "M8_Llama33_70B_Q8_gold480.jsonl"),
-        ("M9_Qwen4_35B_A3B_Q8_nothink", "M9_Qwen4_35B_A3B_Q8_nothink_gold480.jsonl"),
-        ("M9_Qwen4_35B_A3B_Q8_think", "M9_Qwen4_35B_A3B_Q8_think_gold480.jsonl"),
-        ("M10_Qwen4_35B_A3B_Heretic_Q8", "M10_Qwen4_35B_A3B_Heretic_Q8_gold480.jsonl"),
-        ("M11_Qwen4_35B_A3B_Uncensored_Q4", "M11_Qwen4_35B_A3B_Uncensored_Q4_gold480.jsonl"),
     ]
 
     models_out: Dict[str, Any] = {}

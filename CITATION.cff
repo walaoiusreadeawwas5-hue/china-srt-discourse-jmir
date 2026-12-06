@@ -1,22 +1,23 @@
 cff-version: 1.2.0
 message: "If you use this codebase, operational codebook, or aggregated benchmark tables, please cite our study."
-title: "Track- and Stage-Specific Stressors in China's Standardized Residency Training: Convergent Mixed Methods Study of Multi-Platform Social Media Discourse"
+title: "Competing institutional logics, stressor profiles, and coping across residency pathways in China: a convergent mixed methods study of online trainee narratives"
 type: software
 license: MIT
 repository-code: "https://github.com/walaoiusreadeawwas5-hue/china-srt-discourse-jmir"
 keywords:
   - standardized residency training
   - graduate medical education
+  - health workforce
   - institutional logics
-  - discourse salience
   - occupational distress
-  - social media
+  - coping
   - mixed methods
   - open-weights large language models
   - China
 authors:
   - family-names: "Liu"
     given-names: "Yuxiang"
+    orcid: "https://orcid.org/0009-0005-4130-6684"
     affiliation: "Chengdu University of Traditional Chinese Medicine; Hospital of Chengdu University of Traditional Chinese Medicine"
   - family-names: "Wang"
     given-names: "Yuanhang"
