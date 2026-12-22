@@ -1,12 +1,14 @@
 {
-  "manifest_version": "2026-12-07.hrh_uniform_dual_dense",
-  "study_title": "Competing institutional logics, stressor profiles, and coping across residency pathways in China: a convergent mixed methods study of online trainee narratives",
+  "manifest_version": "2026-12-21.bmc_med_educ_dual_concordant",
+  "study_title": "Training-pathway differences in stressors and coping among resident physicians in China: a convergent mixed-methods study",
   "codebook": {
     "path": "codebook/operational_codebook.json",
     "sha256": "cd292767b980363714ee4ae90f8dbbff8c24b73f44570aed1166d9919c7664a7"
   },
   "primary_and_external_corpora": {
     "primary_corpus_total_units": 66727,
+    "included_substantive_narratives": 43838,
+    "dual_model_concordant_explicit_pathway_residents": 3092,
     "zhihu_longform_essays": 825,
     "multi_platform_video_transcripts": 581,
     "thread_comments_total": 65321,
@@ -25,7 +27,8 @@
     "modality_strata": "4 balanced strata x 120 items (Bilibili vlogs, Douyin/Zhihu vlogs, Zhihu essays, thread comments)",
     "development_split": 160,
     "locked_test_split": 320,
-    "annotation_protocol": "Offline blind dual-resident-physician coding with blinded senior attending physician adjudication",
+    "annotation_protocol": "Two-round offline blind resident-physician coding with blinded senior attending physician adjudication",
+    "explicit_four_pathway_cross_track_confusion_pct": 0.0,
     "locked_sha256_prefixes": {
       "resident_physician_coder_1_all480": "1309c241",
       "resident_physician_coder_2_test320": "289044fe",
@@ -52,7 +55,7 @@
       "size_bytes": 29047086048,
       "sha256": "a680f44a06920e5d689774823782006aa3acc8db95750323373b24139b67e348",
       "operational_checkpoints": [
-        "Standard non-thinking mode: uniform primary coder across all 66,727 primary units, 480-item benchmark, and Tier S2 audit",
+        "Standard mode: primary outcome coder across all 66,727 primary units, 480-item benchmark, and Tier S2 audit",
         "Bounded-reasoning mode: 29,915-unit two-phase Horvitz-Thompson IPW sample, 3,795-unit external check, 480-item benchmark, and Tier S2 audit"
       ]
     },
@@ -64,7 +67,7 @@
       "size_bytes": 27521338304,
       "sha256": "7f56eb37d53b0435ed154cbd647704b920488b38cd0684882766cf9a0cf0517f",
       "operational_checkpoints": [
-        "Uniform independent cross-family coder across all 66,727 primary units, 3,795-unit external check, 480-item benchmark, and Tier S2 audit"
+        "Independent cross-family coder across all 66,727 primary units, 3,795-unit external check, 480-item benchmark, and Tier S2 audit"
       ]
     },
     "Qwen3_Embedding_8B_Q8_0": {

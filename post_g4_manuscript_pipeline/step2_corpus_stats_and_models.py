@@ -33,6 +33,16 @@ import os
 import sys
 from pathlib import Path
 
+# Auto-dispatch to scratch uv scientific Python if caller lacks statsmodels/scipy/numpy
+_SCRATCH_PY = Path("<LOCAL_TOOL_PATH>")
+try:
+    import numpy as np  # noqa: F401
+    import statsmodels.api as sm  # noqa: F401
+except ImportError:
+    if _SCRATCH_PY.is_file() and Path(sys.executable).resolve() != _SCRATCH_PY.resolve():
+        os.execv(str(_SCRATCH_PY), [str(_SCRATCH_PY)] + sys.argv)
+    raise
+
 import argparse
 import csv
 import hashlib
@@ -433,10 +443,10 @@ def load_corpus_metadata(rc_dir: Path) -> Dict[str, Dict[str, Any]]:
 def calibrate_gold480_sens_spec(ckpt_dir: Path) -> Dict[str, Tuple[Tuple[int, int], Tuple[int, int]]]:
     """Extracts verified human reference (YW or Dual-Human Adjudicated) (tp+1, fn+1) Laplace counts for QBA."""
     adj_p = RC_DIR / "human_gold_480_v2_1_archive" / "Verified_DualHuman_20261205" / "adjudicated_final.json"
-    coder1_p = RC_DIR.parent / "human_benchmark_workspace" / "blind_annotation_v2_1" / "collected_480" / "clinician1_blind_gold480.json"
-    if coder1_p.is_file():
+    wyh_p = RC_DIR.parent / "人工盲标启动包" / "纯人工盲标定稿版_v2.1" / "正式回收_480" / "wyh_guipei_gold480_v2_1.json"
+    if wyh_p.is_file():
         rec_map: Dict[str, Dict[str, Any]] = {}
-        for p_src in ([coder1_p, adj_p] if adj_p.is_file() else [coder1_p]):
+        for p_src in ([wyh_p, adj_p] if adj_p.is_file() else [wyh_p]):
             for r in json.loads(p_src.read_text(encoding="utf-8")).get("records", []):
                 if r.get("Q1"):
                     rec_map[str(r["unit_id"])] = r

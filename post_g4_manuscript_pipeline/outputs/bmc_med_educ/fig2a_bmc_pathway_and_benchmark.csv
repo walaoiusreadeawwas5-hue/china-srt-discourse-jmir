@@ -1,0 +1,6 @@
+﻿coder,group,gate_ac1,gate_lo,gate_hi,theme_f1,theme_lo,theme_hi,pathway_disc,pdisc_lo,pdisc_hi,unspec_abstain,uabs_lo,uabs_hi,coping_f1,cop_lo,cop_hi
+Two blinded physicians,Physician benchmark,0.9371,,,0.8624,,,1.0,0.9059,1.0,0.9333,0.8739,0.9658,0.902,,
+Dual-concordant (reasoning + Gemma-4),Dual-family concordant,0.892,0.854,0.925,0.771,0.735,0.806,1.0,0.9011,1.0,0.9535,0.9022,0.9785,0.6638,0.5525,0.7717
+Dual-concordant (Qwen3.8 + Gemma-4),Dual-family concordant,0.884,0.845,0.919,0.761,0.725,0.795,1.0,0.9103,1.0,0.8682,0.7991,0.9161,0.6702,0.5522,0.7686
+Qwen3.8-27B (single coder),Individual model,0.8707,0.8304,0.9091,0.7367,0.711,0.7636,1.0,0.9124,1.0,0.8062,0.7295,0.8651,0.6702,0.5522,0.7686
+Gemma-4-31B-IT (single coder),Individual model,0.8682,0.829,0.9066,0.7674,0.74,0.7921,1.0,0.9143,1.0,0.7984,0.7211,0.8586,0.6364,0.5541,0.7352

@@ -1,9 +1,9 @@
 {
-  "title": "Code, Operational Codebook, and Aggregated Reproducibility Package for: Competing institutional logics, stressor profiles, and coping across residency pathways in China: a convergent mixed methods study of online trainee narratives",
+  "title": "Code, Operational Codebook, and Aggregated Reproducibility Package for: Training-pathway differences in stressors and coping among resident physicians in China: a convergent mixed-methods study",
   "upload_type": "software",
   "access_right": "open",
   "license": "MIT",
-  "description": "Operational codebook, deterministic prompt templates, GBNF JSON schemas, SHA256-verified matched ~30B dense GGUF model manifest, aggregated statistical tables (modified Poisson aPR and logistic aOR), and documented Python and R analysis scripts accompanying our convergent mixed methods study of residency pathways in China.",
+  "description": "Operational codebook, deterministic prompt templates, GBNF JSON schemas, SHA256-verified matched ~30B dense GGUF model manifest, dual-physician pathway validation tables, aggregated modified Poisson aPR and logistic aOR tables, and Python/R analysis scripts accompanying our convergent mixed-methods study of residency training pathways in China.",
   "creators": [
     {
       "name": "Liu, Yuxiang",

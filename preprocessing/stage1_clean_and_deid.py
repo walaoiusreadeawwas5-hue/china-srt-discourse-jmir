@@ -1,7 +1,7 @@
 # -*- coding: utf-8 -*-
 """
 Stage 1: 规培多源社媒语料库 —— 严格清洗、平台重定位、全字段隐私脱敏、敏感伦理分级与待转写视频队列生成
-运行环境：Windows gpu-host (python3) 直接读取 ./workspace 本地磁盘并快照只读访问 harvest.db
+运行环境：Local offline workstation (python3) 直接读取 ./workspace 本地磁盘并快照只读访问 harvest.db
 输出目录：./data_workspace\
 """
 from __future__ import annotations
