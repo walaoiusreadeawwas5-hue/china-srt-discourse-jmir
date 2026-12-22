@@ -1,6 +1,6 @@
 {
-  "manifest_version": "2026-12-21.bmc_med_educ_dual_concordant",
-  "study_title": "Training-pathway differences in stressors and coping among resident physicians in China: a convergent mixed-methods study",
+  "manifest_version": "2026-12-22.frontiers_in_medicine_dual_concordant",
+  "study_title": "Training-pathway differences in educational stressors, professional identity, and coping among resident physicians in China: a convergent mixed-methods study",
   "codebook": {
     "path": "codebook/operational_codebook.json",
     "sha256": "cd292767b980363714ee4ae90f8dbbff8c24b73f44570aed1166d9919c7664a7"

@@ -1,4 +1,4 @@
-# Training-pathway differences in stressors and coping among resident physicians in China: a convergent mixed-methods study
+# Training-pathway differences in educational stressors, professional identity, and coping among resident physicians in China: a convergent mixed-methods study
 
 **Authors:** Yuxiang Liu<sup>1,2</sup>, Yuanhang Wang<sup>1,2</sup>, Zhonghuan Li<sup>1</sup>, Yi Heng<sup>1</sup>, Kaichen Zhang<sup>2</sup>, Min Duan<sup>2</sup>, Mao Li<sup>2</sup>, Peiyang Gao<sup>2\*</sup>  
 <sup>1</sup>Chengdu University of Traditional Chinese Medicine, Chengdu, Sichuan, China  

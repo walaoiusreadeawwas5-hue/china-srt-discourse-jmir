@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
 """
-Verify published aggregates for the *BMC Medical Education* manuscript
+Verify published aggregates for the *Frontiers in Medicine* manuscript
 using only the Python 3.9+ standard library.
 """
 from __future__ import annotations
